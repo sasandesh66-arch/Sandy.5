@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hand-Controlled Solar System</title>
+  <style>
+    body { margin:0; overflow:hidden; background-color:#000; font-family:Arial, sans-serif; }
+    #video { position:absolute; bottom:10px; left:10px; width:150px; height:120px; transform: scaleX(-1); border:2px solid #0f0; border-radius:6px; }
+    #promo { position:fixed; top:10px; right:10px; color:#0ff; background:rgba(0,0,0,0.5); padding:6px 12px; border-radius:6px; font-weight:bold; z-index:10; }
+  </style>
+</head>
+<body>
+
+<div id="promo">Created by Sandesh Kumar 🚀</div>
+<video id="video" autoplay playsinline></video>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+<script>
+  // --- THREE.JS SETUP ---
+  let scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x000000);
+
+  let camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+  camera.position.z = 20;
+
+  let renderer = new THREE.WebGLRenderer({antialias:true});
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(window.devicePixelRatio);
+  document.body.appendChild(renderer.domElement);
+
+  // --- SUN ---
+  const sunGeometry = new THREE.SphereGeometry(2, 32, 32);
+  const sunMaterial = new THREE.MeshBasicMaterial({color:0xffcc00});
+  const sun = new THREE.Mesh(sunGeometry, sunMaterial);
+  scene.add(sun);
+
+  // --- PLANETS ---
+  const planetsData = [
+    { name:'Mercury', color:0xaaaaaa, size:0.3, distance:3, speed:0.04 },
+    { name:'Venus', color:0xffaa55, size:0.5, distance:4.5, speed:0.03 },
+    { name:'Earth', color:0x2266ff, size:0.5, distance:6, speed:0.02 },
+    { name:'Mars', color:0xff3300, size:0.4, distance:7.5, speed:0.018 },
+    { name:'Jupiter', color:0xffddaa, size:1.2, distance:10, speed:0.01 },
+    { name:'Saturn', color:0xffcc88, size:1, distance:12, speed:0.008 },
+  ];
+
+  const planets = [];
+
+  planetsData.forEach(p=>{
+    let geo = new THREE.SphereGeometry(p.size, 16, 16);
+    let mat = new THREE.MeshStandardMaterial({color:p.color});
+    let mesh = new THREE.Mesh(geo, mat);
+    scene.add(mesh);
+    planets.push({...p, mesh:mesh, angle:Math.random()*Math.PI*2});
+  });
+
+  // --- LIGHT ---
+  const light = new THREE.PointLight(0xffffff, 2, 100);
+  light.position.set(0,0,0);
+  scene.add(light);
+
+  // --- HAND TRACKING SETUP ---
+  const videoElement = document.getElementById('video');
+  let handDistance = 0;
+  let handPinch = 0;
+  let focusPlanet = null;
+
+  const hands = new Hands({locateFile:(file)=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`});
+  hands.setOptions({maxNumHands:1, modelComplexity:1, minDetectionConfidence:0.7, minTrackingConfidence:0.7});
+
+  hands.onResults(results=>{
+    if(results.multiHandLandmarks){
+      const lm = results.multiHandLandmarks[0];
+      // pinch distance thumb-tip (4) to index-tip (8)
+      const dx = lm[4].x - lm[8].x;
+      const dy = lm[4].y - lm[8].y;
+      handPinch = Math.sqrt(dx*dx + dy*dy);
+
+      // one finger (index up) → focus planet
+      if(lm[8].y < lm[6].y && lm[12].y>lm[10].y){
+        focusPlanet = planets[0]; // Mercury
+      } else if(lm[8].y<lm[6].y && lm[12].y<lm[10].y){
+        focusPlanet = planets[2]; // Earth
+      } else {
+        focusPlanet = null;
+      }
+    } else {
+      focusPlanet = null;
+    }
+  });
+
+  const cameraFeed = new Camera(videoElement,{
+    onFrame: async()=>{await hands.send({image:videoElement})},
+    width:640,height:480
+  });
+  cameraFeed.start();
+
+  // --- ANIMATION ---
+  function animate(){
+    requestAnimationFrame(animate);
+
+    planets.forEach(p=>{
+      p.angle += p.speed;
+      p.mesh.position.set(Math.cos(p.angle)*p.distance, 0, Math.sin(p.angle)*p.distance);
+      if(handPinch>0.1) p.mesh.scale.setScalar(1+handPinch*2);
+      else p.mesh.scale.setScalar(1);
+    });
+
+    // focus planet camera
+    if(focusPlanet){
+      camera.position.lerp(new THREE.Vector3(focusPlanet.mesh.position.x,5,focusPlanet.mesh.position.z+5),0.1);
+      camera.lookAt(focusPlanet.mesh.position);
+    } else {
+      camera.position.lerp(new THREE.Vector3(0,10,20),0.05);
+      camera.lookAt(0,0,0);
+    }
+
+    renderer.render(scene,camera);
+  }
+
+  animate();
+
+  window.addEventListener('resize',()=>{
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+</script>
+
+</body>
+</html>
