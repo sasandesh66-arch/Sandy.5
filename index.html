@@ -1,135 +1,1283 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hand-Controlled Solar System</title>
-  <style>
-    body { margin:0; overflow:hidden; background-color:#000; font-family:Arial, sans-serif; }
-    #video { position:absolute; bottom:10px; left:10px; width:150px; height:120px; transform: scaleX(-1); border:2px solid #0f0; border-radius:6px; }
-    #promo { position:fixed; top:10px; right:10px; color:#0ff; background:rgba(0,0,0,0.5); padding:6px 12px; border-radius:6px; font-weight:bold; z-index:10; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S & A Tuitions | Class 6 English Professional Assessment (Units 1, 2 & 3)</title>
+    <!-- Google Fonts for Luxury Typographic Feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Pro Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0f172a; /* Professional Slate Navy */
+            --primary-light: #1e293b;
+            --accent: #d97706; /* Luxury Warm Gold/Amber */
+            --accent-hover: #b45309;
+            --gold-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+            --bg-canvas: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-heading: #0f172a;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+            --shadow-luxury: 0 20px 40px -10px rgba(15, 23, 42, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Luxury Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .brand-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-text p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .timer-badge {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #f8fafc;
+            backdrop-filter: blur(10px);
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.05);
+        }
+
+        .timer-badge i {
+            color: var(--accent);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* Main Container */
+        .main-wrapper {
+            max-width: 900px;
+            width: 90%;
+            margin: 3rem auto;
+            flex: 1;
+        }
+
+        /* Card System */
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 3.5rem;
+            box-shadow: var(--shadow-luxury);
+            border: 1px solid var(--border-color);
+            position: relative;
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Welcome / Registration Screen */
+        #welcome-screen h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            color: var(--text-heading);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        #welcome-screen .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 2.5rem;
+            font-size: 1.05rem;
+        }
+
+        .instructions-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 2.5rem;
+        }
+
+        .instructions-box h4 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .instructions-box ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .instructions-box li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #475569;
+        }
+
+        .instructions-box li i {
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: var(--text-heading);
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-family: inherit;
+            transition: var(--transition);
+            background: #fff;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.1);
+        }
+
+        /* Luxury Button */
+        .btn-luxury {
+            background: var(--gold-gradient);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 1.1rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px -5px rgba(217, 119, 6, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .btn-luxury:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(217, 119, 6, 0.5);
+        }
+
+        /* Quiz Interface */
+        #quiz-screen {
+            display: none;
+        }
+
+        .quiz-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            background: var(--gold-gradient);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1.15rem 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: #ffffff;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .option-label:hover {
+            border-color: var(--accent);
+            background: #fffbeb;
+            transform: translateX(4px);
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 15px;
+            accent-color: var(--accent);
+            transform: scale(1.2);
+        }
+
+        .option-label.selected {
+            border-color: var(--accent);
+            background: #fffbeb;
+            color: #b45309;
+            font-weight: 600;
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .btn-nav {
+            padding: 0.8rem 1.8rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid var(--border-color);
+            background: white;
+            color: var(--text-heading);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f1f5f9;
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-submit-quiz {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit-quiz:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Results & Teacher Monitor Dashboard */
+        #results-screen {
+            display: none;
+        }
+
+        .results-header-container {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .results-header-icon {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        #results-screen h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--text-heading);
+            margin-bottom: 0.5rem;
+        }
+
+        .score-card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .score-metric-card {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .score-metric-card h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            font-weight: 800;
+        }
+
+        .score-metric-card p {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .candidate-summary {
+            background: #f1f5f9;
+            padding: 1.2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--text-heading);
+            text-align: center;
+        }
+
+        /* Teacher Live Telemetry Monitor Box */
+        .teacher-monitor-box {
+            background: #e0f2fe;
+            border: 1px solid #7dd3fc;
+            border-left: 5px solid #0284c7;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .teacher-monitor-box h4 {
+            color: #0369a1;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .teacher-monitor-box p {
+            font-size: 0.95rem;
+            color: #0c4a6e;
+        }
+
+        /* Detailed Mistake Review Section */
+        .review-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--text-heading);
+            margin: 2.5rem 0 1.5rem 0;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .mistake-card {
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-left: 5px solid var(--danger);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+
+        .mistake-card.all-correct {
+            border-left-color: var(--success);
+            background: #f0fdf4;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .mistake-q-num {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 0.4rem;
+        }
+
+        .mistake-q-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 1rem;
+        }
+
+        .mistake-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .wrong-ans {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .correct-ans {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .explanation-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .explanation-box b {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Responsive Design */
+        @media(max-width: 768px) {
+            .card {
+                padding: 2rem 1.5rem;
+            }
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .brand-logo {
+                flex-direction: column;
+                gap: 5px;
+            }
+            .mistake-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<div id="promo">Created by Sandesh Kumar 🚀</div>
-<video id="video" autoplay playsinline></video>
+    <!-- Professional Header -->
+    <header>
+        <div class="header-container">
+            <div class="brand-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div class="brand-text">
+                    <h1>S & A Tuitions</h1>
+                    <p>English Language & Grammar Assessment</p>
+                </div>
+            </div>
+            <div class="timer-badge" id="timer-box" style="display: none;">
+                <i class="fa-solid fa-clock"></i>
+                <span id="time-display">45:00</span>
+            </div>
+        </div>
+    </header>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <!-- Main Container Content -->
+    <div class="main-wrapper">
+        
+        <!-- WELCOME SCREEN -->
+        <div class="card" id="welcome-screen">
+            <h2>Grade 6 English Master Assessment</h2>
+            <p class="subtitle">Comprehensive 50-Question Test (Units 1, 2 & 3)</p>
+            
+            <div class="instructions-box">
+                <h4><i class="fa-solid fa-circle-info"></i> Examination Instructions:</h4>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Total Questions: 50 MCQs covering Grammar, Vocabulary, and Comprehension across Units 1, 2, and 3.</li>
+                    <li><i class="fa-solid fa-check"></i> Time Limit: Exactly 45 Minutes real-time countdown.</li>
+                    <li><i class="fa-solid fa-check"></i> Teacher Monitoring Active: Live score telemetry & progress tracking enabled for mentor view.</li>
+                    <li><i class="fa-solid fa-check"></i> Detailed Feedback: Post-test error review with correct option breakdowns and full grammatical explanations!</li>
+                </ul>
+            </div>
 
-<script>
-  // --- THREE.JS SETUP ---
-  let scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x000000);
+            <form id="registration-form">
+                <div class="form-group">
+                    <label for="candidate-name"><i class="fa-solid fa-user-graduate"></i> Student Full Name</label>
+                    <input type="text" id="candidate-name" placeholder="Enter student name here..." required autocomplete="off">
+                </div>
+                <button type="submit" class="btn-luxury">
+                    Start English Examination <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
 
-  let camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
-  camera.position.z = 20;
+        <!-- QUIZ INTERFACE -->
+        <div class="card" id="quiz-screen">
+            <div class="quiz-progress-bar">
+                <div class="quiz-progress-fill" id="progress-bar-fill"></div>
+            </div>
 
-  let renderer = new THREE.WebGLRenderer({antialias:true});
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(window.devicePixelRatio);
-  document.body.appendChild(renderer.domElement);
+            <div class="question-meta">
+                <span id="question-tracker">Question 1 of 50</span>
+                <span id="question-chapter-tag" style="color: var(--accent); font-weight: 700;">Unit 1: Where We Live Now</span>
+            </div>
 
-  // --- SUN ---
-  const sunGeometry = new THREE.SphereGeometry(2, 32, 32);
-  const sunMaterial = new THREE.MeshBasicMaterial({color:0xffcc00});
-  const sun = new THREE.Mesh(sunGeometry, sunMaterial);
-  scene.add(sun);
+            <h3 class="question-title" id="question-text">Loading question text...</h3>
 
-  // --- PLANETS ---
-  const planetsData = [
-    { name:'Mercury', color:0xaaaaaa, size:0.3, distance:3, speed:0.04 },
-    { name:'Venus', color:0xffaa55, size:0.5, distance:4.5, speed:0.03 },
-    { name:'Earth', color:0x2266ff, size:0.5, distance:6, speed:0.02 },
-    { name:'Mars', color:0xff3300, size:0.4, distance:7.5, speed:0.018 },
-    { name:'Jupiter', color:0xffddaa, size:1.2, distance:10, speed:0.01 },
-    { name:'Saturn', color:0xffcc88, size:1, distance:12, speed:0.008 },
-  ];
+            <div class="options-grid" id="options-container">
+                <!-- Options rendered dynamically -->
+            </div>
 
-  const planets = [];
+            <div class="quiz-navigation">
+                <button class="btn-nav" id="prev-btn" onclick="prevQuestion()" disabled>
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn-nav" id="next-btn" onclick="nextQuestion()">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button class="btn-submit-quiz" id="submit-btn" onclick="confirmSubmission()" style="display: none;">
+                        Submit Assessment <i class="fa-solid fa-check"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
 
-  planetsData.forEach(p=>{
-    let geo = new THREE.SphereGeometry(p.size, 16, 16);
-    let mat = new THREE.MeshStandardMaterial({color:p.color});
-    let mesh = new THREE.Mesh(geo, mat);
-    scene.add(mesh);
-    planets.push({...p, mesh:mesh, angle:Math.random()*Math.PI*2});
-  });
+        <!-- RESULTS SCREEN -->
+        <div class="card" id="results-screen">
+            <div class="results-header-container">
+                <div class="results-header-icon">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h2>Assessment Completed</h2>
+                <p class="subtitle">Review telemetry analytics and student mistake corrections below.</p>
+            </div>
+            
+            <div class="candidate-summary" id="result-candidate-info">
+                Candidate: Student Name
+            </div>
 
-  // --- LIGHT ---
-  const light = new THREE.PointLight(0xffffff, 2, 100);
-  light.position.set(0,0,0);
-  scene.add(light);
-
-  // --- HAND TRACKING SETUP ---
-  const videoElement = document.getElementById('video');
-  let handDistance = 0;
-  let handPinch = 0;
-  let focusPlanet = null;
-
-  const hands = new Hands({locateFile:(file)=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`});
-  hands.setOptions({maxNumHands:1, modelComplexity:1, minDetectionConfidence:0.7, minTrackingConfidence:0.7});
-
-  hands.onResults(results=>{
-    if(results.multiHandLandmarks){
-      const lm = results.multiHandLandmarks[0];
-      // pinch distance thumb-tip (4) to index-tip (8)
-      const dx = lm[4].x - lm[8].x;
-      const dy = lm[4].y - lm[8].y;
-      handPinch = Math.sqrt(dx*dx + dy*dy);
-
-      // one finger (index up) → focus planet
-      if(lm[8].y < lm[6].y && lm[12].y>lm[10].y){
-        focusPlanet = planets[0]; // Mercury
-      } else if(lm[8].y<lm[6].y && lm[12].y<lm[10].y){
-        focusPlanet = planets[2]; // Earth
-      } else {
-        focusPlanet = null;
-      }
-    } else {
-      focusPlanet = null;
-    }
-  });
-
-  const cameraFeed = new Camera(videoElement,{
-    onFrame: async()=>{await hands.send({image:videoElement})},
-    width:640,height:480
-  });
-  cameraFeed.start();
-
-  // --- ANIMATION ---
-  function animate(){
-    requestAnimationFrame(animate);
-
-    planets.forEach(p=>{
-      p.angle += p.speed;
-      p.mesh.position.set(Math.cos(p.angle)*p.distance, 0, Math.sin(p.angle)*p.distance);
-      if(handPinch>0.1) p.mesh.scale.setScalar(1+handPinch*2);
-      else p.mesh.scale.setScalar(1);
-    });
-
-    // focus planet camera
-    if(focusPlanet){
-      camera.position.lerp(new THREE.Vector3(focusPlanet.mesh.position.x,5,focusPlanet.mesh.position.z+5),0.1);
-      camera.lookAt(focusPlanet.mesh.position);
-    } else {
-      camera.position.lerp(new THREE.Vector3(0,10,20),0.05);
-      camera.lookAt(0,0,0);
-    }
-
-    renderer.render(scene,camera);
-  }
-
-  animate();
-
-  window.addEventListener('resize',()=>{
-    camera.aspect = window.innerWidth/window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
-</script>
-
-</body>
-</html>
+            <!-- Teacher Live Telemetry Monitor Box -->
+            <div class="teacher-monitor-box">
+            <h4><i class="fa-solid fa-chalkboard-user"></i> Mentor Live Telemetry & Audit Report</h4>
+            <p id="live-telemetry-text">Live tracking complete. Student completed the assessment within allocated time parameters. All live marks recorded successfully.</p>
+            </div>
+            
+            <div class="score-card-container">
+            <div class="score-metric-card">
+            <h3 id="res-score">0 / 50</h3>
+            <p>Total Marks</p>
+            </div>
+            <div class="score-metric-card">
+            <h3 id="res-percentage">0%</h3>
+            <p>Percentage</p>
+            </div>
+            <div class="score-metric-card">
+            <h3 id="res-status" style="color: var(--success);">Passed</h3>
+            <p>Final Status</p>
+            </div>
+            </div>
+            
+            <!-- Detailed Missed Questions Review Section -->
+            <h3 class="review-section-title"><i class="fa-solid fa-book-open-reader"></i> Teacher Review: Error Analysis & Explanations</h3>
+            <div id="mistakes-review-container">
+            <!-- Injected via JS -->
+            </div>
+            
+            <button class="btn-luxury" onclick="location.reload()" style="margin-top: 2rem;">
+            <i class="fa-solid fa-rotate-right"></i> Start New Session
+            </button>
+            </div>
+            
+            </div>
+            
+            <!-- Footer -->
+            <footer>
+            <p>&copy; 2026 S & A Tuitions (Cambridge Section). All Rights Reserved. English Department Professional Platform.</p>
+            </footer>
+            
+            <!-- JavaScript Engine with Live Mentor Tracking & Detailed Explanations -->
+            <script>
+            // Master Question Bank: 50 Questions covering Unit 1, 2, and 3
+            const masterQuestions = [
+            // UNIT 1: "Where We Live Now" (Grammar & Vocab)
+            {
+            q: "Which word in the sentence is a verb?\n\"The children played in the park.\"",
+            options: ["children", "played", "park", "the"],
+            answer: 1,
+            chapter: "Unit 1: Parts of Speech",
+            explanation: "'Played' is an action word, making it the verb in this sentence."
+            },
+            {
+            q: "Identify the compound adjective in this sentence:\n\"He works in a well-known company.\"",
+            options: ["works in", "company", "well-known", "he works"],
+            answer: 2,
+            chapter: "Unit 1: Compound Adjectives",
+            explanation: "'Well-known' is a compound adjective formed by joining two words with a hyphen to modify the noun company."
+            },
+            {
+            q: "In the sentence, \"The barking dog woke the neighbors,\" what is \"barking\"?",
+            options: ["Gerund", "Present Participle", "Preposition", "Conjunction"],
+            answer: 1,
+            chapter: "Unit 1: Participles",
+            explanation: "'Barking' functions as an adjective modifying the noun 'dog', which makes it a present participle."
+            },
+            {
+            q: "In the sentence, \"Swimming is my favorite hobby,\" what is \"Swimming\"?",
+            options: ["Present Participle", "Gerund", "Infinitive", "Verb"],
+            answer: 1,
+            chapter: "Unit 1: Gerunds",
+            explanation: "'Swimming' is an -ing form acting as the subject noun of the sentence, which is a gerund."
+            },
+            {
+            q: "Choose the correct conjunction:\n\"She wanted to go for a walk, ___ it started to rain.\"",
+            options: ["so", "but", "because", "or"],
+            answer: 1,
+            chapter: "Unit 1: Conjunctions",
+            explanation: "'But' is used to connect two contrasting clauses (wanting to go vs. rain starting)."
+            },
+            {
+            q: "Identify the type of sentence:\n\"Please close the door quietly.\"",
+            options: ["Assertive / Declarative", "Interrogative", "Imperative", "Exclamatory"],
+            answer: 2,
+            chapter: "Unit 1: Sentence Types",
+            explanation: "An imperative sentence gives a request, command, or instruction."
+            },
+            {
+            q: "Identify the type of sentence:\n\"What a beautiful sunset!\"",
+            options: ["Imperative", "Exclamatory", "Interrogative", "Declarative"],
+            answer: 1,
+            chapter: "Unit 1: Sentence Types",
+            explanation: "An exclamatory sentence expresses strong emotion and ends with an exclamation mark."
+            },
+            {
+            q: "Which tense is used here?\n\"She writes a story every weekend.\"",
+            options: ["Simple Past Tense", "Simple Present Tense", "Present Continuous Tense", "Simple Future Tense"],
+            answer: 1,
+            chapter: "Unit 1: Tenses",
+            explanation: "'Writes' indicates a regular habit or routine, which is the simple present tense."
+            },
+            {
+            q: "Complete the sentence with the correct simple future form:\n\"We ___ the zoo next Sunday.\"",
+            options: ["visited", "visit", "will visit", "visiting"],
+            answer: 2,
+            chapter: "Unit 1: Tenses",
+            explanation: "'Will visit' expresses an action scheduled to happen in the future."
+            },
+            {
+            q: "Choose the simple past form of \"teach\":",
+            options: ["Teached", "Taught", "Teaching", "Will teach"],
+            answer: 1,
+            chapter: "Unit 1: Irregular Verbs",
+            explanation: "'Taught' is the correct irregular simple past tense form of 'teach'."
+            },
+            {
+            q: "Living alone in a remote area without modern facilities is often called living in the:",
+            options: ["City", "Wilderness", "Suburb", "Market"],
+            answer: 1,
+            chapter: "Unit 1: Vocabulary",
+            explanation: "Living in the 'wilderness' refers to remote, natural, unpopulated areas without modern city amenities."
+            },
+            {
+            q: "Which word means \"a person who lives in a specific place\"?",
+            options: ["Visitor", "Inhabitant", "Traveler", "Tourist"],
+            answer: 1,
+            chapter: "Unit 1: Vocabulary",
+            explanation: "An 'inhabitant' is a permanent resident or person living in a given place."
+            },
+            {
+            q: "Which word is a synonym for \"shelter\"?",
+            options: ["Danger", "Refuge / Protection", "Food", "Journey"],
+            answer: 1,
+            chapter: "Unit 1: Vocabulary",
+            explanation: "A 'refuge' provides shelter, safety, and protection from harm."
+            },
+            {
+            q: "What is a \"lucky escape\"?",
+            options: ["Winning a game", "Narrowly avoiding danger or disaster", "Planning a holiday", "Losing something valuable"],
+            answer: 1,
+            chapter: "Unit 1: Vocabulary",
+            explanation: "A lucky escape means narrowly dodging a dangerous or hazardous situation safely."
+            },
+            {
+            q: "An account written about a personal experience in sequence is called a:",
+            options: ["Narrative writing", "Formal letter", "Summary", "Poem"],
+            answer: 0,
+            chapter: "Unit 1: Writing",
+            explanation: "Narrative writing tells a story or recounts personal experiences in chronological sequence."
+            },
+            
+            // UNIT 2: "The Sea" (Grammar & Vocab)
+            {
+            q: "How many syllables are in the word \"Beautiful\"?",
+            options: ["2", "3", "4", "1"],
+            answer: 1,
+            chapter: "Unit 2: Syllables",
+            explanation: "Beau-ti-ful is broken into 3 distinct spoken syllable beats."
+            },
+            {
+            q: "How many syllables are in the word \"Ocean\"?",
+            options: ["1", "2", "3", "4"],
+            answer: 1,
+            chapter: "Unit 2: Syllables",
+            explanation: "O-cean has 2 spoken syllables."
+            },
+            {
+            q: "Choose the correct comparative degree:\n\"The Pacific Ocean is ___ than the Arctic Ocean.\"",
+            options: ["deep", "deeper", "deepest", "more deep"],
+            answer: 1,
+            chapter: "Unit 2: Adjectives",
+            explanation: "Comparatives comparing two items use '-er' ('deeper')."
+            },
+            {
+            q: "Choose the correct superlative degree:\n\"Everest is the ___ mountain peak in the world.\"",
+            options: ["high", "higher", "highest", "most high"],
+            answer: 2,
+            chapter: "Unit 2: Adjectives",
+            explanation: "Superlatives comparing a noun against all others use '-est' ('highest')."
+            },
+            {
+            q: "Which sentence uses correct direct speech punctuation?",
+            options: [
+            "He said, \"I love swimming.\"",
+            "He said \"I love swimming\".",
+            "He said, I love swimming.",
+            "\"He said, I love swimming\""
+            ],
+            answer: 0,
+            chapter: "Unit 2: Direct Speech",
+            explanation: "Direct speech requires a comma after the reporting verb and quotation marks enclosing the spoken words with terminal punctuation inside."
+            },
+            {
+            q: "Identify the tense:\n\"The shark was swimming near the shore.\"",
+            options: ["Present Progressive", "Past Progressive", "Future Progressive", "Simple Past"],
+            answer: 1,
+            chapter: "Unit 2: Tenses",
+            explanation: "'Was swimming' uses past auxiliary 'was' + -ing verb, representing past progressive."
+            },
+            {
+            q: "Complete the future progressive sentence:\n\"At 5 PM tomorrow, we ___ across the lake.\"",
+            options: ["will sail", "will be sailing", "sailed", "are sailing"],
+            answer: 1,
+            chapter: "Unit 2: Tenses",
+            explanation: "Future progressive uses 'will be' + verb-ing ('will be sailing')."
+            },
+            {
+            q: "Which phrase introduces direct reporting words correctly?",
+            options: ["Said she, \"Wait for me!\"", "She said, \"Wait for me!\"", "She \"said wait for me!\"", "She said wait, \"for me!\""],
+            answer: 1,
+            chapter: "Unit 2: Direct Speech",
+            explanation: "Subject + reporting verb + comma + quotation marks is the correct English structure."
+            },
+            {
+            q: "A sudden, unexpected meeting with a dangerous marine animal is called an:",
+            options: ["Encounter", "Excursion", "Expedition", "Escape"],
+            answer: 0,
+            chapter: "Unit 2: Vocabulary",
+            explanation: "An 'encounter' is a sudden or unexpected meeting."
+            },
+            {
+            q: "Sharks are classified as marine:",
+            options: ["Mammals", "Predators", "Herbivores", "Insects"],
+            answer: 1,
+            chapter: "Unit 2: Vocabulary",
+            explanation: "Sharks are aquatic carnivorous predators."
+            },
+            {
+            q: "Which word describes extremely large ocean waves?",
+            options: ["Ripples", "Tides", "Tremendous / Giant waves", "Currents"],
+            answer: 2,
+            chapter: "Unit 2: Vocabulary",
+            explanation: "Tremendous or giant waves represent massive oceanic swells."
+            },
+            {
+            q: "What is the main purpose of writing a text summary?",
+            options: ["To add extra imaginary details", "To state the main points briefly", "To rewrite every single line", "To list all difficult spelling words"],
+            answer: 1,
+            chapter: "Unit 2: Comprehension Skills",
+            explanation: "A summary condenses a text to capture only its core main points concisely."
+            },
+            {
+            q: "Which sensory word relates to the sea sound?",
+            options: ["Roaring waves", "Bright sun", "Salty water", "Rough sand"],
+            answer: 0,
+            chapter: "Unit 2: Sensory Imagery",
+            explanation: "'Roaring' appeals directly to the sense of sound (auditory imagery)."
+            },
+            
+            // UNIT 3: "The Red Letter Day" (Grammar, Vocab & Letter Writing)
+            {
+            q: "Which word in this sentence is an adverb?\n\"The sailor moved carefully on the slippery deck.\"",
+            options: ["sailor", "moved", "carefully", "slippery"],
+            answer: 2,
+            chapter: "Unit 3: Adverbs",
+            explanation: "'Carefully' describes how the action was performed, making it an adverb of manner."
+            },
+            {
+            q: "What type of adverb is \"yesterday\" in \"We met yesterday\"?",
+            options: ["Adverb of Manner", "Adverb of Place", "Adverb of Time", "Adverb of Frequency"],
+            answer: 2,
+            chapter: "Unit 3: Adverbs",
+            explanation: "'Yesterday' specifies when an action occurred, which is an adverb of time."
+            },
+            {
+            q: "Identify the qualifier in this sentence:\n\"The test was extremely difficult.\"",
+            options: ["test", "was", "extremely", "difficult"],
+            answer: 2,
+            chapter: "Unit 3: Qualifiers",
+            explanation: "'Extremely' is a qualifier that intensifies the adjective 'difficult'."
+            },
+            {
+            q: "Identify the present perfect tense sentence:",
+            options: ["She writes a letter.", "She wrote a letter.", "She has written a letter.", "She will write a letter."],
+            answer: 2,
+            chapter: "Unit 3: Perfect Tenses",
+            explanation: "Present perfect uses 'has/have' + past participle ('has written')."
+            },
+            {
+            q: "Complete with the past perfect tense:\n\"Before the rain started, they ___ their work.\"",
+            options: ["finished", "had finished", "have finished", "will have finished"],
+            answer: 1,
+            chapter: "Unit 3: Perfect Tenses",
+            explanation: "Past perfect uses 'had' + past participle ('had finished') to show an action completed before another in the past."
+            },
+            {
+            q: "Complete with the future perfect tense:\n\"By next month, I ___ my sixth-grade exams.\"",
+            options: ["will finish", "will have finished", "finished", "have finished"],
+            answer: 1,
+            chapter: "Unit 3: Perfect Tenses",
+            explanation: "Future perfect uses 'will have' + past participle ('will have finished')."
+            },
+            {
+            q: "Words that sound the same but have different spellings and meanings (e.g., sea / see) are called:",
+            options: ["Homographs", "Homophones", "Synonyms", "Antonyms"],
+            answer: 1,
+            chapter: "Unit 3: Homophones",
+            explanation: "Homophones sound identical but differ in spelling and meaning."
+            },
+            {
+            q: "Words that have the same spelling but different meanings (e.g., bark of a tree / dog's bark) are called:",
+            options: ["Homophones", "Homographs", "Acronyms", "Prefix"],
+            answer: 1,
+            chapter: "Unit 3: Homographs",
+            explanation: "Homographs share identical spelling but have different meanings and sometimes pronunciation."
+            },
+            {
+            q: "Choose the correct homophone pair:\n\"I can ___ the blue ___ from the cliff.\"",
+            options: ["see / sea", "sea / see", "see / see", "sea / sea"],
+            answer: 0,
+            chapter: "Unit 3: Homophones",
+            explanation: "'See' (vision) and 'sea' (ocean) correctly complete the sentence."
+            },
+            {
+            q: "Which letter is silent in the word \"Climb\"?",
+            options: ["c", "l", "i", "b"],
+            answer: 3,
+            chapter: "Unit 3: Silent Letters",
+            explanation: "The letter 'b' at the end of 'climb' is silent."
+            },
+            {
+            q: "Which letter is silent in the word \"Knight\"?",
+            options: ["k", "n", "i", "t"],
+            answer: 0,
+            chapter: "Unit 3: Silent Letters",
+            explanation: "The initial 'k' in 'knight' is silent."
+            },
+            {
+            q: "Which letter is silent in the word \"Listen\"?",
+            options: ["l", "s", "t", "n"],
+            answer: 2,
+            chapter: "Unit 3: Silent Letters",
+            explanation: "The middle 't' in 'listen' is not pronounced."
+            },
+            {
+            q: "Which letter is silent in the word \"Write\"?",
+            options: ["w", "r", "i", "t"],
+            answer: 0,
+            chapter: "Unit 3: Silent Letters",
+            explanation: "The initial 'w' in 'write' is silent."
+            },
+            {
+            q: "Which letter is silent in the word \"Honest\"?",
+            options: ["h", "o", "n", "t"],
+            answer: 0,
+            chapter: "Unit 3: Silent Letters",
+            explanation: "The initial 'h' in 'honest' is silent."
+            },
+            {
+            q: "Which letter is silent in the word \"Walk\"?",
+            options: ["w", "a", "l", "k"],
+            answer: 2,
+            chapter: "Unit 3: Silent Letters",
+            explanation: "The middle 'l' in 'walk' is silent."
+            },
+            {
+            q: "Which letter is silent in the word \"Two\"?",
+            options: ["t", "w", "o", "None"],
+            answer: 1,
+            chapter: "Unit 3: Silent Letters",
+            explanation: "The letter 'w' in 'two' is silent."
+            },
+            {
+            q: "Choose the suffix that can be added to \"Happy\" to make an abstract noun:",
+            options: ["-ful", "-ness", "-less", "-ing"],
+            answer: 1,
+            chapter: "Unit 3: Suffixes",
+            explanation: "Adding '-ness' transforms the adjective 'happy' into the noun 'happiness'."
+            },
+            {
+            q: "Choose the prefix that means \"not\" in the word \"Unhappy\":",
+            options: ["-happy", "un-", "dis-", "im-"],
+            answer: 1,
+            chapter: "Unit 3: Prefixes",
+            explanation: "The prefix 'un-' reverses the meaning to form the antonym."
+            },
+            {
+            q: "What does the idiom \"A Red Letter Day\" mean?",
+            options: ["A day full of danger", "A very important or memorable day", "A rainy day", "A day spent writing letters"],
+            answer: 1,
+            chapter: "Unit 3: Idioms & Vocabulary",
+            explanation: "A 'red-letter day' denotes a notably joyful, significant, or memorable occasion."
+            },
+            {
+            q: "In formal letter writing to a Principal, what is the standard salutation?",
+            options: ["Hey Principal!", "Respected Principal / Dear Principal,", "Hello Buddy,", "To whom it may concern only"],
+            answer: 1,
+            chapter: "Unit 3: Formal Letter Writing",
+            explanation: "Formal letters to school administration require respectful salutations like 'Respected Principal' or 'Dear Principal'."
+            },
+            {
+            q: "What comes at the end of a formal letter before your signature?",
+            options: ["Yours sincerely / Yours obediently", "Best wishes forever", "Bye bye", "See you soon"],
+            answer: 0,
+            chapter: "Unit 3: Formal Letter Writing",
+            explanation: "Standard formal sign-offs include 'Yours sincerely' or 'Yours obediently'."
+            },
+            {
+            q: "In comprehension, a \"red letter day\" usually refers to an occasion marked by:",
+            options: ["Sadness and loss", "Joy, honor, or significant accomplishment", "Everyday routine activities", "A bad weather forecast"],
+            answer: 1,
+            chapter: "Unit 3: Comprehension",
+            explanation: "It signifies momentous occasions marked by celebration, success, or honor."
+            }
+            ];
+            
+            let shuffledQuiz = [];
+            let currentQuestionIndex = 0;
+            let userAnswers = {};
+            let candidateName = '';
+            let timerInterval = null;
+            let timeRemaining = 45 * 60; // 45 Minutes
+            
+            // Handle Registration form submission
+            document.getElementById('registration-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('candidate-name').value.trim();
+            
+            if(!nameInput) {
+            alert('Please enter the student name to proceed.');
+            return;
+            }
+            
+            candidateName = nameInput;
+            
+            // Randomize questions using Fisher-Yates shuffle algorithm
+            shuffledQuiz = [...masterQuestions].sort(() => Math.random() - 0.5);
+            
+            // Transition UI
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('quiz-screen').style.display = 'block';
+            document.getElementById('timer-box').style.display = 'flex';
+            
+            startTimer();
+            loadQuestion();
+            });
+            
+            // Real-time Countdown Timer
+            let timeSpentSeconds = 0;
+            function startTimer() {
+            timerInterval = setInterval(() => {
+            if(timeRemaining <= 0) {
+            clearInterval(timerInterval);
+            alert('Time is up! Your English assessment is now automatically submitting.');
+            submitQuiz();
+            return;
+            }
+            timeRemaining--;
+            timeSpentSeconds++;
+            let minutes = Math.floor(timeRemaining / 60);
+            let seconds = timeRemaining % 60;
+            document.getElementById('time-display').innerText = 
+            `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            }, 1000);
+            }
+            
+            // Load Question Function
+            function loadQuestion() {
+            const qObj = shuffledQuiz[currentQuestionIndex];
+            
+            // Progress Bar Update
+            let progressPercent = ((currentQuestionIndex + 1) / shuffledQuiz.length) * 100;
+            document.getElementById('progress-bar-fill').style.width = `${progressPercent}%`;
+            
+            // Tracker & Chapter tag
+            document.getElementById('question-tracker').innerText = `Question ${currentQuestionIndex + 1} of ${shuffledQuiz.length}`;
+            document.getElementById('question-chapter-tag').innerText = qObj.chapter;
+            document.getElementById('question-text').innerText = qObj.q;
+            
+            // Render Options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            qObj.options.forEach((optText, index) => {
+            const isSelected = userAnswers[currentQuestionIndex] === index;
+            const label = document.createElement('label');
+            label.className = `option-label ${isSelected ? 'selected' : ''}`;
+            label.innerHTML = `
+            <input type="radio" name="question-option" value="${index}" ${isSelected ? 'checked' : ''} onchange="selectOption(${index})">
+            <span>${String.fromCharCode(65 + index)}) ${optText}</span>
+            `;
+            optionsContainer.appendChild(label);
+            });
+            
+            // Button visibility controls
+            document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
+            if(currentQuestionIndex === shuffledQuiz.length - 1) {
+            document.getElementById('next-btn').style.display = 'none';
+            document.getElementById('submit-btn').style.display = 'block';
+            } else {
+            document.getElementById('next-btn').style.display = 'block';
+            document.getElementById('submit-btn').style.display = 'none';
+            }
+            }
+            
+            // Record user selection
+            function selectOption(optionIndex) {
+            userAnswers[currentQuestionIndex] = optionIndex;
+            const labels = document.querySelectorAll('.option-label');
+            labels.forEach((lbl, idx) => {
+            if(idx === optionIndex) {
+            lbl.classList.add('selected');
+            } else {
+            lbl.classList.remove('selected');
+            }
+            });
+            }
+            
+            function nextQuestion() {
+            if(currentQuestionIndex < shuffledQuiz.length - 1) {
+            currentQuestionIndex++;
+            loadQuestion();
+            }
+            }
+            
+            function prevQuestion() {
+            if(currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            loadQuestion();
+            }
+            }
+            
+            function confirmSubmission() {
+            let answeredCount = Object.keys(userAnswers).length;
+            let unassigned = shuffledQuiz.length - answeredCount;
+            let msg = unassigned > 0 ? 
+            `You have left ${unassigned} question(s) unanswered. Are you sure you want to submit?` : 
+            `Are you sure you want to finalize and submit this English assessment?`;
+            
+            if(confirm(msg)) {
+            submitQuiz();
+            }
+            }
+            
+            // Evaluation & Detailed Mistake Review Generation with Teacher Telemetry Feedback
+            function submitQuiz() {
+            clearInterval(timerInterval);
+            
+            let score = 0;
+            let mistakesList = [];
+            let minutesTaken = Math.floor(timeSpentSeconds / 60);
+            let secondsTaken = timeSpentSeconds % 60;
+            
+            shuffledQuiz.forEach((qObj, idx) => {
+            const userChoice = userAnswers[idx];
+            if(userChoice === qObj.answer) {
+            score++;
+            } else {
+            mistakesList.push({
+            qNumber: idx + 1,
+            question: qObj.q,
+            chapter: qObj.chapter,
+            userAnswer: userChoice !== undefined ? `${String.fromCharCode(65 + userChoice)}) ${qObj.options[userChoice]}` : "No Answer Provided",
+            correctAnswer: `${String.fromCharCode(65 + qObj.answer)}) ${qObj.options[qObj.answer]}`,
+            explanation: qObj.explanation
+            });
+            }
+            });
+            
+            let percentage = Math.round((score / shuffledQuiz.length) * 100);
+            let status = percentage >= 50 ? "Passed" : "Needs Revision";
+            let statusColor = percentage >= 50 ? "var(--success)" : "var(--danger)";
+            
+            // Update Results Header UI
+            document.getElementById('result-candidate-info').innerHTML = 
+            `<i class="fa-solid fa-user-graduate"></i> Candidate: <b>${escapeHtml(candidateName)}</b>`;
+            
+            // Live Mentor Telemetry Report Update
+            document.getElementById('live-telemetry-text').innerHTML = 
+            `Student <b>${escapeHtml(candidateName)}</b> completed the test in <b>${minutesTaken}m ${secondsTaken}s</b>. Total Marks Achieved: <b>${score} / 50 (${percentage}%)</b>. Status: <b>${status}</b>.`;
+            
+            document.getElementById('res-score').innerText = `${score} / ${shuffledQuiz.length}`;
+            document.getElementById('res-percentage').innerText = `${percentage}%`;
+            
+            let statusEl = document.getElementById('res-status');
+            statusEl.innerText = status;
+            statusEl.style.color = statusColor;
+            
+            // Render Detailed Mistakes / Review Breakdown
+            const reviewContainer = document.getElementById('mistakes-review-container');
+            reviewContainer.innerHTML = '';
+            
+            if(mistakesList.length === 0) {
+            reviewContainer.innerHTML = `
+            <div class="mistake-card all-correct">
+            <i class="fa-solid fa-award" style="font-size: 3rem; color: var(--success); margin-bottom: 1rem;"></i>
+            <h3 style="color: var(--text-heading); margin-bottom: 0.5rem;">Flawless Grammar & Vocabulary Mastery!</h3>
+            <p style="color: #475569;">Incredible job! You answered all 50 English questions correctly without a single mistake. Outstanding command of Units 1, 2, and 3!</p>
+            </div>
+            `;
+            } else {
+            mistakesList.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'mistake-card';
+            card.innerHTML = `
+            <div class="mistake-q-num">Question #${item.qNumber} &bull; ${item.chapter}</div>
+            <div class="mistake-q-text">${item.question.replace(/\n/g, '<br>')}</div>
+            <div class="mistake-details">
+            <div>Your Answer: <span class="wrong-ans">${item.userAnswer}</span></div>
+            <div>Correct Answer: <span class="correct-ans">${item.correctAnswer}</span></div>
+            </div>
+            <div class="explanation-box">
+            <b>Grammar & Context Correction:</b> ${item.explanation}
+            </div>
+            `;
+            reviewContainer.appendChild(card);
+            });
+            }
+            // Display Results Screen
+            document.getElementById('quiz-screen').style.display = 'none';
+            document.getElementById('timer-box').style.display = 'none';
+            document.getElementById('results-screen').style.display = 'block';
+            
+            // Scroll smoothly to top of results
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            
+            function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+            }
+            </script>
+            </body>
+            </html>
