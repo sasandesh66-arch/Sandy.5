@@ -1,1283 +1,1508 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>S & A Tuitions | Class 6 English Professional Assessment (Units 1, 2 & 3)</title>
-    <!-- Google Fonts for Luxury Typographic Feel -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-    <!-- FontAwesome for Pro Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --primary: #0f172a; /* Professional Slate Navy */
-            --primary-light: #1e293b;
-            --accent: #d97706; /* Luxury Warm Gold/Amber */
-            --accent-hover: #b45309;
-            --gold-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
-            --bg-canvas: #f8fafc;
-            --card-bg: #ffffff;
-            --text-main: #334155;
-            --text-heading: #0f172a;
-            --border-color: #e2e8f0;
-            --success: #10b981;
-            --danger: #ef4444;
-            --shadow-luxury: 0 20px 40px -10px rgba(15, 23, 42, 0.08);
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-canvas);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Luxury Header */
-        header {
-            background: var(--primary);
-            color: white;
-            padding: 1.5rem 2rem;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 3px solid var(--accent);
-        }
-
-        .header-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .brand-logo i {
-            font-size: 2rem;
-            color: var(--accent);
-        }
-
-        .brand-text h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            background: linear-gradient(to right, #ffffff, #cbd5e1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .brand-text p {
-            font-size: 0.8rem;
-            color: #94a3b8;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 600;
-        }
-
-        .timer-badge {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 0.6rem 1.2rem;
-            border-radius: 50px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: #f8fafc;
-            backdrop-filter: blur(10px);
-            box-shadow: inset 0 2px 4px rgba(255,255,255,0.05);
-        }
-
-        .timer-badge i {
-            color: var(--accent);
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.15); }
-            100% { transform: scale(1); }
-        }
-
-        /* Main Container */
-        .main-wrapper {
-            max-width: 900px;
-            width: 90%;
-            margin: 3rem auto;
-            flex: 1;
-        }
-
-        /* Card System */
-        .card {
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 3.5rem;
-            box-shadow: var(--shadow-luxury);
-            border: 1px solid var(--border-color);
-            position: relative;
-            animation: fadeIn 0.6s ease-out forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Welcome / Registration Screen */
-        #welcome-screen h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.4rem;
-            color: var(--text-heading);
-            margin-bottom: 0.5rem;
-            text-align: center;
-        }
-
-        #welcome-screen .subtitle {
-            text-align: center;
-            color: #64748b;
-            margin-bottom: 2.5rem;
-            font-size: 1.05rem;
-        }
-
-        .instructions-box {
-            background: #f8fafc;
-            border-left: 4px solid var(--accent);
-            padding: 1.5rem;
-            border-radius: 0 12px 12px 0;
-            margin-bottom: 2.5rem;
-        }
-
-        .instructions-box h4 {
-            color: var(--primary);
-            margin-bottom: 0.75rem;
-            font-size: 1.1rem;
-        }
-
-        .instructions-box ul {
-            list-style-type: none;
-            padding-left: 0;
-        }
-
-        .instructions-box li {
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #475569;
-        }
-
-        .instructions-box li i {
-            color: var(--accent);
-            font-size: 0.8rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.8rem;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 0.6rem;
-            color: var(--text-heading);
-            font-size: 0.95rem;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 1rem 1.25rem;
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            font-size: 1.05rem;
-            font-family: inherit;
-            transition: var(--transition);
-            background: #fff;
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.1);
-        }
-
-        /* Luxury Button */
-        .btn-luxury {
-            background: var(--gold-gradient);
-            color: white;
-            border: none;
-            width: 100%;
-            padding: 1.1rem;
-            font-size: 1.1rem;
-            font-weight: 700;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: var(--transition);
-            box-shadow: 0 10px 20px -5px rgba(217, 119, 6, 0.4);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .btn-luxury:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 25px -5px rgba(217, 119, 6, 0.5);
-        }
-
-        /* Quiz Interface */
-        #quiz-screen {
-            display: none;
-        }
-
-        .quiz-progress-bar {
-            width: 100%;
-            height: 8px;
-            background: var(--border-color);
-            border-radius: 4px;
-            margin-bottom: 2rem;
-            overflow: hidden;
-        }
-
-        .quiz-progress-fill {
-            height: 100%;
-            background: var(--gold-gradient);
-            width: 0%;
-            transition: width 0.4s ease;
-        }
-
-        .question-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-            color: #64748b;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .question-title {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--text-heading);
-            margin-bottom: 2rem;
-            line-height: 1.5;
-        }
-
-        .options-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .option-label {
-            display: flex;
-            align-items: center;
-            padding: 1.15rem 1.5rem;
-            border: 2px solid var(--border-color);
-            border-radius: 14px;
-            cursor: pointer;
-            transition: var(--transition);
-            background: #ffffff;
-            font-weight: 500;
-            color: var(--text-main);
-        }
-
-        .option-label:hover {
-            border-color: var(--accent);
-            background: #fffbeb;
-            transform: translateX(4px);
-        }
-
-        .option-label input[type="radio"] {
-            margin-right: 15px;
-            accent-color: var(--accent);
-            transform: scale(1.2);
-        }
-
-        .option-label.selected {
-            border-color: var(--accent);
-            background: #fffbeb;
-            color: #b45309;
-            font-weight: 600;
-        }
-
-        .quiz-navigation {
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .btn-nav {
-            padding: 0.8rem 1.8rem;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            border: 2px solid var(--border-color);
-            background: white;
-            color: var(--text-heading);
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-nav:hover:not(:disabled) {
-            border-color: var(--primary);
-            background: #f1f5f9;
-        }
-
-        .btn-nav:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .btn-submit-quiz {
-            background: var(--success);
-            color: white;
-            border: none;
-            padding: 0.8rem 2rem;
-            border-radius: 10px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .btn-submit-quiz:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
-        }
-
-        /* Results & Teacher Monitor Dashboard */
-        #results-screen {
-            display: none;
-        }
-
-        .results-header-container {
-            text-align: center;
-            margin-bottom: 2.5rem;
-        }
-
-        .results-header-icon {
-            font-size: 4rem;
-            color: var(--accent);
-            margin-bottom: 1rem;
-        }
-
-        #results-screen h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            color: var(--text-heading);
-            margin-bottom: 0.5rem;
-        }
-
-        .score-card-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .score-metric-card {
-            background: #f8fafc;
-            border: 1px solid var(--border-color);
-            padding: 1.5rem;
-            border-radius: 16px;
-            text-align: center;
-        }
-
-        .score-metric-card h3 {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 0.3rem;
-            font-weight: 800;
-        }
-
-        .score-metric-card p {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #64748b;
-            font-weight: 600;
-        }
-
-        .candidate-summary {
-            background: #f1f5f9;
-            padding: 1.2rem;
-            border-radius: 12px;
-            margin-bottom: 2rem;
-            font-size: 1.05rem;
-            font-weight: 500;
-            color: var(--text-heading);
-            text-align: center;
-        }
-
-        /* Teacher Live Telemetry Monitor Box */
-        .teacher-monitor-box {
-            background: #e0f2fe;
-            border: 1px solid #7dd3fc;
-            border-left: 5px solid #0284c7;
-            padding: 1.5rem;
-            border-radius: 12px;
-            margin-bottom: 2rem;
-        }
-
-        .teacher-monitor-box h4 {
-            color: #0369a1;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .teacher-monitor-box p {
-            font-size: 0.95rem;
-            color: #0c4a6e;
-        }
-
-        /* Detailed Mistake Review Section */
-        .review-section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            color: var(--text-heading);
-            margin: 2.5rem 0 1.5rem 0;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 0.5rem;
-        }
-
-        .mistake-card {
-            background: #fff;
-            border: 1px solid #cbd5e1;
-            border-left: 5px solid var(--danger);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
-        }
-
-        .mistake-card.all-correct {
-            border-left-color: var(--success);
-            background: #f0fdf4;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .mistake-q-num {
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: #64748b;
-            margin-bottom: 0.4rem;
-        }
-
-        .mistake-q-text {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--text-heading);
-            margin-bottom: 1rem;
-        }
-
-        .mistake-details {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-        }
-
-        .wrong-ans {
-            color: var(--danger);
-            font-weight: 600;
-        }
-
-        .correct-ans {
-            color: var(--success);
-            font-weight: 600;
-        }
-
-        .explanation-box {
-            background: #f8fafc;
-            border: 1px solid var(--border-color);
-            padding: 1rem;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            color: #475569;
-            line-height: 1.5;
-        }
-
-        .explanation-box b {
-            color: var(--primary);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--primary);
-            color: #94a3b8;
-            text-align: center;
-            padding: 1.5rem;
-            font-size: 0.85rem;
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-
-        /* Responsive Design */
-        @media(max-width: 768px) {
-            .card {
-                padding: 2rem 1.5rem;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAJU BS Computer Science — Final Admission Mock Test</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (Luxury Headings), Inter (UI), JetBrains Mono (Timers/Math/Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#060911',
+              900: '#0A0F1C',
+              850: '#0E1526',
+              800: '#131C31',
+              700: '#1C2844',
+            },
+            gold: {
+              300: '#F3E5AB',
+              400: '#E5C158',
+              500: '#D4AF37',
+              600: '#B59024',
+              700: '#8C6D14',
             }
-            .header-container {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
-            }
-            .brand-logo {
-                flex-direction: column;
-                gap: 5px;
-            }
-            .mistake-details {
-                grid-template-columns: 1fr;
-            }
+          },
+          boxShadow: {
+            'gold-glow': '0 0 25px rgba(212, 175, 55, 0.22)',
+            'gold-sm': '0 0 12px rgba(212, 175, 55, 0.15)',
+          }
         }
-    </style>
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbars for Luxury Executive Feel */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0F1C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #243252;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Subtle Ambient Gold Radial Mesh */
+    body {
+      background-color: #060911;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(30, 58, 138, 0.14) 0%, transparent 45%);
+      color: #F1F5F9;
+      user-select: none;
+    }
+
+    /* Allow text selection inside reading passages */
+    .selectable-text {
+      user-select: text;
+    }
+
+    /* Glassmorphism Panel */
+    .glass-panel {
+      background: rgba(14, 21, 38, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    /* Gold Shimmer Text */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B59024 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Option Card Hover & Selection */
+    .option-card {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      background: rgba(212, 175, 55, 0.06);
+      transform: translateY(-1px);
+    }
+    .option-card.selected {
+      border-color: #D4AF37;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.18) 0%, rgba(212, 175, 55, 0.06) 100%);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.15);
+    }
+
+    /* Diagonal Background Watermark */
+    .bg-watermark {
+      position: fixed;
+      bottom: 14px;
+      right: 18px;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #10B981;
+      animation: pulseRing 1.8s infinite;
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-gold-500 selection:text-obsidian-950">
 
-    <!-- Professional Header -->
-    <header>
-        <div class="header-container">
-            <div class="brand-logo">
-                <i class="fa-solid fa-graduation-cap"></i>
-                <div class="brand-text">
-                    <h1>S & A Tuitions</h1>
-                    <p>English Language & Grammar Assessment</p>
-                </div>
-            </div>
-            <div class="timer-badge" id="timer-box" style="display: none;">
-                <i class="fa-solid fa-clock"></i>
-                <span id="time-display">45:00</span>
-            </div>
+  <!-- Permanent Luxury Watermark Badge -->
+  <div class="bg-watermark hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-900/90 border border-gold-500/30 shadow-gold-sm backdrop-blur-md">
+    <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+    <span class="text-[11px] font-medium tracking-widest uppercase text-gold-300/90">Created by <strong class="text-gold-400 font-semibold">Sandesh</strong></span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 1: CANDIDATE ENTRY & OFFICIAL INSTRUCTIONS                     -->
+  <!-- ===================================================================== -->
+  <main id="screen-intro" class="flex-1 flex items-center justify-center p-4 sm:p-8">
+    <div class="w-full max-w-4xl glass-panel rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+      <!-- Top Gold Accent Line -->
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent"></div>
+
+      <!-- Header Branding -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800/80">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wider uppercase mb-3">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+            Mohammad Ali Jinnah University • Admission Portal
+          </div>
+          <h1 class="font-serif text-2xl sm:text-4xl font-bold tracking-tight text-white">
+            MAJU BS COMPUTER SCIENCE
+          </h1>
+          <p class="text-gold-400 font-medium tracking-widest text-xs sm:text-sm uppercase mt-1">
+            Final Admission Mock Test • Computer-Based Examination (CBT)
+          </p>
         </div>
+
+        <div class="flex flex-col items-start md:items-end justify-center bg-obsidian-950/70 px-4 py-3 rounded-2xl border border-slate-800">
+          <span class="text-[10px] uppercase tracking-widest text-slate-400">System Architect</span>
+          <span class="text-sm font-semibold gold-gradient-text tracking-wide">Created by Sandesh</span>
+          <span class="text-[11px] font-mono text-emerald-400 mt-0.5 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> CBT Engine Ready
+          </span>
+        </div>
+      </div>
+
+      <!-- Exam Metadata Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 my-6">
+        <div class="bg-obsidian-950/60 border border-slate-800/90 rounded-2xl p-3.5 text-center">
+          <div class="text-xs text-slate-400 uppercase tracking-wider">Questions</div>
+          <div class="text-xl font-mono font-bold text-white mt-0.5">80</div>
+        </div>
+        <div class="bg-obsidian-950/60 border border-slate-800/90 rounded-2xl p-3.5 text-center">
+          <div class="text-xs text-slate-400 uppercase tracking-wider">Total Marks</div>
+          <div class="text-xl font-mono font-bold text-gold-400 mt-0.5">80</div>
+        </div>
+        <div class="bg-obsidian-950/60 border border-slate-800/90 rounded-2xl p-3.5 text-center">
+          <div class="text-xs text-slate-400 uppercase tracking-wider">Duration</div>
+          <div class="text-xl font-mono font-bold text-white mt-0.5">100 Min</div>
+        </div>
+        <div class="bg-obsidian-950/60 border border-slate-800/90 rounded-2xl p-3.5 text-center">
+          <div class="text-xs text-slate-400 uppercase tracking-wider">Calculator</div>
+          <div class="text-sm font-semibold text-rose-400 mt-1.5">Not Allowed</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 bg-obsidian-950/60 border border-slate-800/90 rounded-2xl p-3.5 text-center">
+          <div class="text-xs text-slate-400 uppercase tracking-wider">Negative Mark</div>
+          <div class="text-sm font-semibold text-emerald-400 mt-1.5">None (0.0)</div>
+        </div>
+      </div>
+
+      <!-- Two-Column Layout: Instructions + Candidate Registration -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Official Instructions -->
+        <div class="lg:col-span-7 bg-obsidian-950/50 border border-slate-800/80 rounded-2xl p-5">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-gold-400 flex items-center gap-2 mb-3.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Official Examination Instructions
+          </h2>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-gold-500/15 text-gold-400 font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Attempt all <strong>80 questions</strong> across <strong>Section B: Verbal Reasoning (Q1–40)</strong> and <strong>Section C: Quantitative Reasoning (Q41–80)</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-gold-500/15 text-gold-400 font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Each question carries <strong>1 mark</strong>. Select only <strong>ONE</strong> option (A, B, C, or D).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-gold-500/15 text-gold-400 font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span><strong>No calculator</strong> is permitted. There is <strong>no negative marking</strong> for incorrect answers.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-gold-500/15 text-gold-400 font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span>Navigate freely between portions (<strong>B1–B5</strong> & <strong>C1–C5</strong>) using the top portion tabs or question palette.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">!</span>
+              <span class="text-slate-300"><strong>Remote Proctoring Active:</strong> Switching browser tabs or minimizing the window is automatically logged in the invigilator telemetry report.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Candidate Registration Form -->
+        <div class="lg:col-span-5 bg-obsidian-950/80 border border-gold-500/30 rounded-2xl p-5 shadow-gold-sm">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-white mb-4 flex items-center justify-between">
+            <span>Candidate Verification</span>
+            <span id="preview-roll" class="font-mono text-xs text-gold-400 bg-gold-500/10 px-2.5 py-0.5 rounded-md border border-gold-500/25">MAJU-CS-2026</span>
+          </h2>
+
+          <form id="start-exam-form" class="space-y-4" novalidate>
+            <div>
+              <label for="candidate-name" class="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-1.5">
+                Candidate Full Name <span class="text-rose-400">*</span>
+              </label>
+              <input
+                type="text"
+                id="candidate-name"
+                required
+                placeholder="e.g., Muhammad Ali Khan"
+                class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition text-sm"
+              />
+              <p id="name-error" class="hidden text-xs text-rose-400 mt-1.5">Please enter your full name to begin the examination.</p>
+            </div>
+
+            <div>
+              <label for="candidate-father" class="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-1.5">
+                Father's Name / Seat ID <span class="text-slate-500">(Optional)</span>
+              </label>
+              <input
+                type="text"
+                id="candidate-father"
+                placeholder="e.g., Tariq Mahmood / Lab-04"
+                class="w-full px-4 py-2.5 rounded-xl bg-obsidian-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 transition text-sm"
+              />
+            </div>
+
+            <div class="pt-1">
+              <label class="flex items-start gap-2.5 cursor-pointer text-xs text-slate-400">
+                <input type="checkbox" id="agree-terms" checked class="mt-0.5 rounded border-slate-600 bg-obsidian-900 text-gold-500 focus:ring-gold-500" />
+                <span>I confirm my identity and understand this CBT session is monitored.</span>
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 hover:from-gold-400 hover:to-gold-300 text-obsidian-950 font-bold text-sm uppercase tracking-wider shadow-gold-glow transition transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Start Examination</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Mobile Watermark -->
+      <div class="mt-6 pt-4 border-t border-slate-800/70 text-center sm:hidden">
+        <span class="text-xs uppercase tracking-widest text-gold-400/90">Created by <strong>Sandesh</strong></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 2: ACTIVE CBT EXAMINATION INTERFACE                            -->
+  <!-- ===================================================================== -->
+  <section id="screen-exam" class="hidden flex-1 flex flex-col min-h-screen">
+    <!-- Top Executive Proctoring & Timer Header -->
+    <header class="sticky top-0 z-30 bg-obsidian-900/95 backdrop-blur-md border-b border-gold-500/20 px-4 py-2.5 shadow-lg">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+        <!-- Left: Exam & Candidate Info -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 font-serif font-bold text-lg shrink-0">
+            M
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">MAJU BS-CS Admission Test</h1>
+              <span class="hidden md:inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-gold-500/10 text-gold-400 border border-gold-500/25">Created by Sandesh</span>
+            </div>
+            <div class="text-xs text-slate-400 flex items-center gap-2">
+              <span id="hud-candidate-name" class="text-slate-200 font-medium">Candidate</span>
+              <span>•</span>
+              <span id="hud-roll-no" class="font-mono text-gold-400/90">MAJU-CS-2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Live Proctoring Monitor Badge -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onclick="toggleProctorModal(true)"
+            title="Open Invigilator Remote Monitoring Console"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian-950/90 border border-emerald-500/30 hover:border-emerald-400/60 transition text-left cursor-pointer"
+          >
+            <span class="relative w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot shrink-0"></span>
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-semibold leading-none">Proctoring Active</div>
+              <div id="proctor-status-sub" class="text-[10px] text-slate-400 mt-0.5 leading-none">0 Tab Warnings • Live Sync</div>
+            </div>
+          </button>
+
+          <!-- Countdown Timer -->
+          <div id="timer-box" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-obsidian-950 border border-gold-500/35">
+            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>
+              <div class="text-[9px] uppercase tracking-widest text-slate-400 leading-none">Time Left</div>
+              <div id="timer-display" class="font-mono text-base sm:text-lg font-bold text-gold-400 leading-tight">100:00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Submit Exam Button -->
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="openSubmitConfirm()"
+            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm tracking-wide shadow-lg transition cursor-pointer flex items-center gap-1.5"
+          >
+            <span>Finish & Submit</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Portion Navigation Ribbon (B1-B5, C1-C5) -->
+      <div class="max-w-[1440px] mx-auto mt-2.5 pt-2 border-t border-slate-800/80 flex items-center gap-1.5 overflow-x-auto pb-1" id="portion-tabs">
+        <!-- Populated dynamically by JS -->
+      </div>
     </header>
 
-    <!-- Main Container Content -->
-    <div class="main-wrapper">
+    <!-- Main CBT Workspace -->
+    <div class="flex-1 max-w-[1440px] w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      
+      <!-- Left/Main Question Workspace (8 or 9 cols) -->
+      <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-4">
         
-        <!-- WELCOME SCREEN -->
-        <div class="card" id="welcome-screen">
-            <h2>Grade 6 English Master Assessment</h2>
-            <p class="subtitle">Comprehensive 50-Question Test (Units 1, 2 & 3)</p>
-            
-            <div class="instructions-box">
-                <h4><i class="fa-solid fa-circle-info"></i> Examination Instructions:</h4>
-                <ul>
-                    <li><i class="fa-solid fa-check"></i> Total Questions: 50 MCQs covering Grammar, Vocabulary, and Comprehension across Units 1, 2, and 3.</li>
-                    <li><i class="fa-solid fa-check"></i> Time Limit: Exactly 45 Minutes real-time countdown.</li>
-                    <li><i class="fa-solid fa-check"></i> Teacher Monitoring Active: Live score telemetry & progress tracking enabled for mentor view.</li>
-                    <li><i class="fa-solid fa-check"></i> Detailed Feedback: Post-test error review with correct option breakdowns and full grammatical explanations!</li>
-                </ul>
-            </div>
-
-            <form id="registration-form">
-                <div class="form-group">
-                    <label for="candidate-name"><i class="fa-solid fa-user-graduate"></i> Student Full Name</label>
-                    <input type="text" id="candidate-name" placeholder="Enter student name here..." required autocomplete="off">
-                </div>
-                <button type="submit" class="btn-luxury">
-                    Start English Examination <i class="fa-solid fa-arrow-right"></i>
-                </button>
-            </form>
+        <!-- Comprehension Passage Card (Shown ONLY for B5: Q31-40) -->
+        <div id="passage-container" class="hidden glass-panel rounded-2xl p-5 border-l-4 border-l-gold-500">
+          <div class="flex items-center justify-between mb-2.5">
+            <span id="passage-title" class="text-xs font-bold uppercase tracking-widest text-gold-400">Reading Comprehension — Passage 1</span>
+            <span class="text-[11px] font-mono text-slate-400 bg-obsidian-950 px-2.5 py-0.5 rounded-md border border-slate-800">Read carefully to answer</span>
+          </div>
+          <div id="passage-body" class="selectable-text text-sm sm:text-[15px] leading-relaxed text-slate-200 space-y-3 max-h-64 overflow-y-auto pr-2">
+            <!-- Passage text injected here -->
+          </div>
         </div>
-
-        <!-- QUIZ INTERFACE -->
-        <div class="card" id="quiz-screen">
-            <div class="quiz-progress-bar">
-                <div class="quiz-progress-fill" id="progress-bar-fill"></div>
-            </div>
-
-            <div class="question-meta">
-                <span id="question-tracker">Question 1 of 50</span>
-                <span id="question-chapter-tag" style="color: var(--accent); font-weight: 700;">Unit 1: Where We Live Now</span>
-            </div>
-
-            <h3 class="question-title" id="question-text">Loading question text...</h3>
-
-            <div class="options-grid" id="options-container">
-                <!-- Options rendered dynamically -->
-            </div>
-
-            <div class="quiz-navigation">
-                <button class="btn-nav" id="prev-btn" onclick="prevQuestion()" disabled>
-                    <i class="fa-solid fa-arrow-left"></i> Previous
-                </button>
-                <div style="display: flex; gap: 10px;">
-                    <button class="btn-nav" id="next-btn" onclick="nextQuestion()">
-                        Next <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                    <button class="btn-submit-quiz" id="submit-btn" onclick="confirmSubmission()" style="display: none;">
-                        Submit Assessment <i class="fa-solid fa-check"></i>
-                    </button>
-                </div>
-            </div>
+        
+        <!-- Question Card -->
+        <div class="glass-panel rounded-2xl p-5 sm:p-7 shadow-xl">
+        <!-- Question Meta Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+        <span id="q-section-badge" class="px-3 py-1 rounded-lg bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wide">
+        B1: Analogy
+        </span>
+        <span class="text-xs text-slate-400 font-mono" id="q-main-section">Section B: Verbal Reasoning</span>
         </div>
+        <div class="flex items-center gap-2">
+        <span id="q-status-pill" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">Not Answered</span>
+        <span class="text-xs font-mono text-slate-400 bg-obsidian-950 px-2.5 py-1 rounded-lg border border-slate-800">+1 Mark</span>
+        </div>
+        </div>
+        
+        <!-- Question Number & Prompt -->
+        <div class="my-5">
+        <div class="text-xs font-mono uppercase tracking-widest text-slate-400 mb-2">
+        Question <span id="q-number" class="text-gold-400 font-bold text-sm">1</span> of 80
+        </div>
+        <h2 id="q-text" class="text-base sm:text-xl font-medium text-white leading-relaxed">
+        Loading question...
+        </h2>
+        </div>
+        
+        <!-- Options List (A, B, C, D) -->
+        <div id="options-list" class="space-y-3 my-6">
+        <!-- Option cards rendered dynamically -->
+        </div>
+        
+        <!-- Action Controls Bar -->
+        <div class="pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+        <button
+        type="button"
+        onclick="prevQuestion()"
+        id="btn-prev"
+        class="px-4 py-2.5 rounded-xl bg-obsidian-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition cursor-pointer disabled:opacity-40"
+        >
+        &larr; Previous
+        </button>
+        <button
+        type="button"
+        onclick="clearResponse()"
+        class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 hover:bg-rose-950/50 border border-slate-700 hover:border-rose-500/40 text-slate-300 hover:text-rose-300 text-xs sm:text-sm font-medium transition cursor-pointer"
+        >
+        Clear
+        </button>
+        <button
+        type="button"
+        onclick="toggleMarkReview()"
+        id="btn-mark"
+        class="px-3.5 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/35 text-amber-300 text-xs sm:text-sm font-medium transition cursor-pointer"
+        >
+        Mark for Review
+        </button>
+        </div>
+        
+        <button
+        type="button"
+        onclick="nextQuestion()"
+        id="btn-next"
+        class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-obsidian-950 font-bold text-xs sm:text-sm tracking-wide shadow-gold-sm transition cursor-pointer"
+        >
+        Save & Next &rarr;
+        </button>
+        </div>
+        </div>
+        </div>
+        
+        <!-- Right Sidebar: Question Navigator Palette (4 or 3 cols) -->
+        <aside class="lg:col-span-4 xl:col-span-3 glass-panel rounded-2xl p-4 sm:p-5 lg:sticky lg:top-28">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-gold-400">Question Palette</h3>
+        <span id="palette-progress" class="font-mono text-xs text-slate-300">0 / 80 Answered</span>
+        </div>
+        
+        <!-- Legend -->
+        <div class="grid grid-cols-2 gap-2 my-3 text-[11px] text-slate-300">
+        <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>
+        <span>Answered (<strong id="count-answered">0</strong>)</span>
+        </div>
+        <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded bg-amber-500 inline-block"></span>
+        <span>Marked (<strong id="count-marked">0</strong>)</span>
+        </div>
+        <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded bg-obsidian-950 border border-slate-700 inline-block"></span>
+        <span>Unanswered (<strong id="count-unanswered">80</strong>)</span>
+        </div>
+        <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded ring-2 ring-gold-400 bg-gold-500/20 inline-block"></span>
+        <span>Current</span>
+        </div>
+        </div>
+        
+        <!-- 80 Question Grid Grouped by Portion -->
+        <div id="question-palette-grid" class="max-h-[380px] overflow-y-auto pr-1 space-y-4 mt-3">
+        <!-- Dynamically populated -->
+        </div>
+        
+        <div class="mt-4 pt-3 border-t border-slate-800/80 text-center">
+        <p class="text-[10px] text-slate-500 font-mono">Shortcuts: Keys A–D to select • &larr;/&rarr; to navigate</p>
+        </div>
+        </aside>
+        </div>
+        </section>
+        
+        <!-- ===================================================================== -->
+        <!-- SCREEN 3: OFFICIAL RESULT CARD & WHATSAPP REPORTING (+923005255713)   -->
+        <!-- ===================================================================== -->
+        <section id="screen-result" class="hidden flex-1 py-8 px-4 sm:px-8">
+        <div class="max-w-5xl mx-auto space-y-6">
+        
+        <!-- Executive Score Certificate Card -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold-600 via-gold-300 to-gold-600"></div>
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+        <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-gold-400">Official Examination Transcript</span>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">MAJU BS Computer Science — Result Report</h1>
+        <p class="text-xs text-slate-400 mt-1">Generated by MAJU CBT Portal • Created by <span class="text-gold-400 font-semibold">Sandesh</span></p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+        <button
+        type="button"
+        onclick="sendResultToWhatsApp()"
+        class="px-5 py-3 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-obsidian-950 font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-2 cursor-pointer"
+        >
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span>Send Result on WhatsApp (+92 300 5255713)</span>
+        </button>
+        <button
+        type="button"
+        onclick="copyResultText()"
+        id="btn-copy-result"
+        class="px-4 py-3 rounded-2xl bg-obsidian-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition cursor-pointer"
+        >
+        Copy Summary
+        </button>
+        </div>
+        </div>
+        
+        <!-- Candidate Metadata & Big Score -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 my-6 items-center">
+        <div class="md:col-span-7 grid grid-cols-2 gap-4 bg-obsidian-950/70 p-5 rounded-2xl border border-slate-800">
+        <div>
+        <span class="text-[11px] uppercase tracking-wider text-slate-400">Candidate Name</span>
+        <p id="res-name" class="text-base font-bold text-white mt-0.5">—</p>
+        </div>
+        <div>
+        <span class="text-[11px] uppercase tracking-wider text-slate-400">Roll Number</span>
+        <p id="res-roll" class="text-sm font-mono font-semibold text-gold-400 mt-0.5">—</p>
+        </div>
+        <div>
+        <span class="text-[11px] uppercase tracking-wider text-slate-400">Time Utilized</span>
+        <p id="res-time" class="text-sm font-mono text-slate-200 mt-0.5">—</p>
+        </div>
+        <div>
+        <span class="text-[11px] uppercase tracking-wider text-slate-400">Proctoring Integrity</span>
+        <p id="res-proctor" class="text-sm font-semibold text-emerald-400 mt-0.5">—</p>
+        </div>
+        </div>
+        
+        <div class="md:col-span-5 bg-gradient-to-br from-obsidian-950 to-obsidian-800 p-6 rounded-2xl border border-gold-500/40 text-center shadow-gold-sm">
+        <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Aggregate Score</span>
+        <div class="my-2 flex items-baseline justify-center gap-1">
+        <span id="res-score" class="text-5xl font-mono font-bold text-white">0</span>
+        <span class="text-xl font-mono text-slate-400">/ 80</span>
+        </div>
+        <div class="flex items-center justify-center gap-3 mt-2">
+        <span id="res-percentage" class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-300 font-mono text-xs font-bold">0.0%</span>
+        <span id="res-remark" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">Evaluated</span>
+        </div>
+        </div>
+        </div>
+        
+        <!-- Section & Portion Breakdown -->
+        <div>
+        <h3 class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-3">Section & Portion Performance Breakdown</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <div class="bg-obsidian-950/60 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+        <div>
+        <div class="text-xs text-slate-400">Section B</div>
+        <div class="text-sm font-bold text-white">Verbal Reasoning (Q1–40)</div>
+        </div>
+        <div class="text-right">
+        <div id="res-verbal-score" class="text-xl font-mono font-bold text-gold-400">0 / 40</div>
+        <div id="res-verbal-pct" class="text-xs font-mono text-slate-400">0%</div>
+        </div>
+        </div>
+        <div class="bg-obsidian-950/60 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+        <div>
+        <div class="text-xs text-slate-400">Section C</div>
+        <div class="text-sm font-bold text-white">Quantitative Reasoning (Q41–80)</div>
+        </div>
+        <div class="text-right">
+        <div id="res-quant-score" class="text-xl font-mono font-bold text-gold-400">0 / 40</div>
+        <div id="res-quant-pct" class="text-xs font-mono text-slate-400">0%</div>
+        </div>
+        </div>
+        </div>
+        
+        <!-- 10 Portions Grid -->
+        <div id="res-portions-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <!-- Filled dynamically -->
+        </div>
+        </div>
+        </div>
+        
+        <!-- Detailed Answer Key & Solution Review -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+        <div>
+        <h2 class="text-lg font-bold text-white">Complete Answer Key & Response Audit</h2>
+        <p class="text-xs text-slate-400">Review every question, your chosen response, and the verified answer key.</p>
+        </div>
+        <div class="flex items-center gap-2">
+        <button type="button" onclick="filterReview('all')" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold-500 text-obsidian-950 cursor-pointer" data-filter="all">All (80)</button>
+        <button type="button" onclick="filterReview('correct')" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-950 text-emerald-400 border border-slate-800 cursor-pointer" data-filter="correct">Correct</button>
+        <button type="button" onclick="filterReview('wrong')" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-950 text-rose-400 border border-slate-800 cursor-pointer" data-filter="wrong">Incorrect / Skipped</button>
+        </div>
+        </div>
+        
+        <div id="review-list" class="mt-5 space-y-3 max-h-[620px] overflow-y-auto pr-2">
+        <!-- Populated dynamically -->
+        </div>
+        </div>
+        
+        </div>
+        </section>
+        
+        <!-- ===================================================================== -->
+        <!-- MODAL 1: PROCTORING TAB-SWITCH WARNING ALERT                          -->
+        <!-- ===================================================================== -->
+        <div id="modal-proctor-warning" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-obsidian-900 border-2 border-rose-500/70 rounded-3xl max-w-md w-full p-6 shadow-2xl text-center">
+        <div class="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-400 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-white">Proctoring Security Warning</h3>
+        <p class="text-sm text-slate-300 mt-2">
+        Tab switch or window focus loss detected! This activity has been recorded in your examination integrity log for remote invigilator review.
+        </p>
+        <div class="mt-4 py-2 px-3 rounded-xl bg-rose-950/50 border border-rose-500/30 font-mono text-xs text-rose-300">
+        Total Violations Logged: <span id="modal-violation-count" class="font-bold">1</span>
+        </div>
+        <button
+        type="button"
+        onclick="dismissProctorWarning()"
+        class="mt-5 w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm transition cursor-pointer"
+        >
+        Acknowledge & Return to Exam
+        </button>
+        </div>
+        </div>
+        
+        <!-- ===================================================================== -->
+        <!-- MODAL 2: LIVE INVIGILATOR / REMOTE MONITORING CONSOLE                 -->
+        <!-- ===================================================================== -->
+        <div id="modal-proctor-console" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-obsidian-900 border border-gold-500/40 rounded-3xl max-w-xl w-full p-6 shadow-2xl">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <h3 class="text-base font-bold text-white">Remote Invigilator Telemetry Monitor</h3>
+        </div>
+        <button type="button" onclick="toggleProctorModal(false)" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+        </div>
+        
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-4 text-xs">
+        <div class="bg-obsidian-950 p-3 rounded-xl border border-slate-800">
+        <div class="text-slate-400">Monitored Candidate</div>
+        <div id="mon-name" class="font-bold text-white mt-0.5 truncate">—</div>
+        </div>
+        <div class="bg-obsidian-950 p-3 rounded-xl border border-slate-800">
+        <div class="text-slate-400">Active Question</div>
+        <div id="mon-q" class="font-mono font-bold text-gold-400 mt-0.5">Q1 / 80</div>
+        </div>
+        <div class="bg-obsidian-950 p-3 rounded-xl border border-slate-800">
+        <div class="text-slate-400">Integrity Status</div>
+        <div id="mon-integrity" class="font-mono font-bold text-emerald-400 mt-0.5">100% Clean</div>
+        </div>
+        </div>
+        
+        <div class="bg-obsidian-950 rounded-xl border border-slate-800 p-3.5">
+        <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Live Proctoring Event Stream</div>
+        <div id="proctor-log-list" class="space-y-1.5 max-h-40 overflow-y-auto font-mono text-xs text-slate-300">
+        <!-- Logs injected here -->
+        </div>
+        </div>
+        
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <button
+        type="button"
+        onclick="sendLiveTelemetryToWhatsApp()"
+        class="px-4 py-2.5 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/50 text-[#25D366] text-xs font-semibold transition cursor-pointer"
+        >
+        Transmit Live Status to Invigilator (+92 300 5255713)
+        </button>
+        <button
+        type="button"
+        onclick="toggleProctorModal(false)"
+        class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition cursor-pointer"
+        >
+        Close Monitor
+        </button>
+        </div>
+        </div>
+        </div>
+        
+        <!-- ===================================================================== -->
+        <!-- MODAL 3: SUBMIT CONFIRMATION MODAL                                    -->
+        <!-- ===================================================================== -->
+        <div id="modal-submit-confirm" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-obsidian-900 border border-gold-500/40 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+        <h3 class="text-lg font-bold text-white">Submit Final Examination?</h3>
+        <p class="text-sm text-slate-300 mt-2">
+        Once submitted, you cannot change your answers. Please review your attempt summary below:
+        </p>
+        <div class="grid grid-cols-3 gap-2.5 my-4 text-center">
+        <div class="bg-obsidian-950 p-3 rounded-xl border border-slate-800">
+        <div class="text-[11px] text-slate-400">Answered</div>
+        <div id="conf-answered" class="text-lg font-mono font-bold text-emerald-400">0</div>
+        </div>
+        <div class="bg-obsidian-950 p-3 rounded-xl border border-slate-800">
+        <div class="text-[11px] text-slate-400">Unanswered</div>
+        <div id="conf-unanswered" class="text-lg font-mono font-bold text-rose-400">80</div>
+        </div>
+        <div class="bg-obsidian-950 p-3 rounded-xl border border-slate-800">
+        <div class="text-[11px] text-slate-400">Marked</div>
+        <div id="conf-marked" class="text-lg font-mono font-bold text-amber-400">0</div>
+        </div>
+        </div>
+        <div class="flex items-center gap-3 mt-5">
+        <button
+        type="button"
+        onclick="closeSubmitConfirm()"
+        class="flex-1 py-2.5 rounded-xl bg-obsidian-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm font-medium transition cursor-pointer"
+        >
+        Return to Test
+        </button>
+        <button
+        type="button"
+        onclick="finalizeExam(false)"
+        class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-obsidian-950 text-sm font-bold transition cursor-pointer"
+        >
+        Confirm Submit
+        </button>
+        </div>
+        </div>
+        </div>
+        
+        <!-- ===================================================================== -->
+        <!-- JAVASCRIPT ENGINE: 80 QUESTIONS, CBT STATE, PROCTORING & WHATSAPP     -->
+        <!-- ===================================================================== -->
+        <script>
+        // Reading Passages for B5: Comprehension
+        const PASSAGES = {
+        P1: {
+        title: "PASSAGE 1 (QUESTIONS 31–35)",
+        paragraphs: [
+        "Scientific discoveries are rarely the result of a single moment of inspiration. More often, they emerge through prolonged observation, repeated experimentation and the willingness to question established explanations. A hypothesis may initially appear convincing, but it must withstand examination against evidence. When experimental results contradict an accepted theory, researchers are required to reconsider their assumptions rather than dismiss inconvenient findings.",
+        "Scientific progress therefore depends not only on intellectual ability but also on intellectual humility. Researchers must recognise that their conclusions remain open to revision when stronger evidence becomes available. This does not mean that every established scientific principle should be questioned without reason. Rather, it means that confidence in an explanation should be proportional to the strength of the evidence supporting it.",
+        "The process can be slow and frustrating because experiments do not always produce expected outcomes. Nevertheless, unsuccessful experiments can be valuable when they reveal flaws in an assumption or suggest a more productive direction for future research. In this way, scientific knowledge develops through continuous evaluation rather than unquestioning acceptance."
+        ]
+        },
+        P2: {
+        title: "PASSAGE 2 (QUESTIONS 36–40)",
+        paragraphs: [
+        "Urbanisation has transformed the way people live, work and interact. As cities expand, they offer opportunities for employment, education and access to essential services. However, rapid urban growth can also create significant challenges, including overcrowding, traffic congestion and pressure on public infrastructure.",
+        "One common response is to expand roads and construct additional residential buildings. Although these measures may address immediate demands, they do not necessarily resolve the underlying problems. For example, increasing road capacity can encourage more people to use private vehicles, eventually producing congestion once again. Similarly, constructing housing without considering public transport, water supply and waste management can create neighbourhoods that are difficult to sustain.",
+        "Effective urban planning requires a broader perspective. It must consider how different parts of a city function together and how decisions made today will influence future generations. Public transport, accessible green spaces, efficient waste management and carefully designed residential areas can contribute to more sustainable communities.",
+        "The success of urban development should therefore not be measured solely by the physical size of a city or the number of buildings constructed. A more meaningful measure is whether the city provides a healthy, accessible and functional environment for its residents."
+        ]
+        }
+        };
+        
+        // Portion Definitions
+        const PORTIONS = [
+        { id: "B1", label: "B1: Analogy", section: "Section B: Verbal Reasoning", start: 1, end: 5 },
+        { id: "B2", label: "B2: Synonyms", section: "Section B: Verbal Reasoning", start: 6, end: 10 },
+        { id: "B3", label: "B3: Antonyms", section: "Section B: Verbal Reasoning", start: 11, end: 15 },
+        { id: "B4", label: "B4: Sentence Completion", section: "Section B: Verbal Reasoning", start: 16, end: 30 },
+        { id: "B5", label: "B5: Comprehension", section: "Section B: Verbal Reasoning", start: 31, end: 40 },
+        { id: "C1", label: "C1: Arithmetic", section: "Section C: Quantitative Reasoning", start: 41, end: 55 },
+        { id: "C2", label: "C2: Algebra & Functions", section: "Section C: Quantitative Reasoning", start: 56, end: 65 },
+        { id: "C3", label: "C3: Geometry", section: "Section C: Quantitative Reasoning", start: 66, end: 70 },
+        { id: "C4", label: "C4: Equations", section: "Section C: Quantitative Reasoning", start: 71, end: 75 },
+        { id: "C5", label: "C5: Statistics", section: "Section C: Quantitative Reasoning", start: 76, end: 80 }
+        ];
+        
+        // Complete 80 Exact Questions Dataset
+        const QUESTIONS = [
+        // B1: ANALOGY (1-5)
+        { id: 1, portion: "B1", q: "Author : Novel :: Composer : _____", opts: ["Orchestra", "Symphony", "Audience", "Instrument"], ans: 1, exp: "An author creates a novel; a composer creates a symphony." },
+        { id: 2, portion: "B1", q: "Thermometer : Temperature :: Hygrometer : _____", opts: ["Pressure", "Humidity", "Wind", "Rainfall"], ans: 1, exp: "A thermometer measures temperature; a hygrometer measures humidity." },
+        { id: 3, portion: "B1", q: "Caterpillar : Butterfly :: Tadpole : _____", opts: ["Fish", "Frog", "Reptile", "Insect"], ans: 1, exp: "A caterpillar metamorphoses into a butterfly; a tadpole develops into a frog." },
+        { id: 4, portion: "B1", q: "Glove : Hand :: Helmet : _____", opts: ["Head", "Hair", "Face", "Neck"], ans: 0, exp: "A glove is worn to protect the hand; a helmet is worn to protect the head." },
+        { id: 5, portion: "B1", q: "Generous : Stingy :: Optimistic : _____", opts: ["Confident", "Hopeful", "Pessimistic", "Enthusiastic"], ans: 2, exp: "Generous and stingy are antonyms; optimistic and pessimistic are antonyms." },
+        
+        // B2: SYNONYMS (6-10)
+        { id: 6, portion: "B2", q: "Choose the word closest in meaning: <strong>Candid</strong>", opts: ["Secretive", "Frank", "Hostile", "Hesitant"], ans: 1, exp: "Candid means truthful, straightforward, and frank." },
+        { id: 7, portion: "B2", q: "Choose the word closest in meaning: <strong>Mitigate</strong>", opts: ["Intensify", "Complicate", "Alleviate", "Ignore"], ans: 2, exp: "Mitigate means to make less severe, serious, or painful (alleviate)." },
+        { id: 8, portion: "B2", q: "Choose the word closest in meaning: <strong>Meticulous</strong>", opts: ["Careless", "Thorough", "Impulsive", "Superficial"], ans: 1, exp: "Meticulous means showing great attention to detail; very careful and thorough." },
+        { id: 9, portion: "B2", q: "Choose the word closest in meaning: <strong>Obsolete</strong>", opts: ["Modern", "Essential", "Outdated", "Innovative"], ans: 2, exp: "Obsolete means no longer produced or used; outdated." },
+        { id: 10, portion: "B2", q: "Choose the word closest in meaning: <strong>Resilient</strong>", opts: ["Fragile", "Adaptable", "Weak", "Indifferent"], ans: 1, exp: "Resilient means able to withstand or recover quickly from difficult conditions; adaptable." },
+        
+        // B3: ANTONYMS (11-15)
+        { id: 11, portion: "B3", q: "Choose the word opposite in meaning: <strong>Scarce</strong>", opts: ["Rare", "Limited", "Abundant", "Insufficient"], ans: 2, exp: "Scarce means insufficient or rare; its opposite is abundant." },
+        { id: 12, portion: "B3", q: "Choose the word opposite in meaning: <strong>Benevolent</strong>", opts: ["Generous", "Compassionate", "Malevolent", "Charitable"], ans: 2, exp: "Benevolent means well-meaning and kindly; malevolent means wishing evil to others." },
+        { id: 13, portion: "B3", q: "Choose the word opposite in meaning: <strong>Explicit</strong>", opts: ["Clear", "Direct", "Ambiguous", "Definite"], ans: 2, exp: "Explicit means stated clearly and in detail; ambiguous means open to more than one interpretation." },
+        { id: 14, portion: "B3", q: "Choose the word opposite in meaning: <strong>Diligent</strong>", opts: ["Industrious", "Negligent", "Persistent", "Attentive"], ans: 1, exp: "Diligent means conscientious and hardworking; negligent means careless or failing to take proper care." },
+        { id: 15, portion: "B3", q: "Choose the word opposite in meaning: <strong>Transient</strong>", opts: ["Temporary", "Brief", "Permanent", "Momentary"], ans: 2, exp: "Transient means lasting only for a short time; permanent means lasting indefinitely." },
+        
+        // B4: SENTENCE COMPLETION (16-30)
+        { id: 16, portion: "B4", q: "Had I known about the examination earlier, I _____ more thoroughly.", opts: ["prepare", "would prepare", "would have prepared", "will have prepared"], ans: 2, exp: "Third conditional structure: 'Had + subject + past participle' pairs with 'would have + past participle'." },
+        { id: 17, portion: "B4", q: "Neither the manager nor the employees _____ willing to accept the proposal.", opts: ["was", "were", "is", "has been"], ans: 1, exp: "With 'neither...nor', the verb agrees with the closer subject ('employees', plural -> 'were')." },
+        { id: 18, portion: "B4", q: "The scientist's explanation was so _____ that even complicated concepts became understandable.", opts: ["obscure", "coherent", "ambiguous", "irrelevant"], ans: 1, exp: "Coherent means logical and consistent, making complex concepts understandable." },
+        { id: 19, portion: "B4", q: "She is one of the most talented students _____ have participated in the competition.", opts: ["which", "whom", "who", "whose"], ans: 2, exp: "'Who' is the relative pronoun used for people as the subject of 'have participated'." },
+        { id: 20, portion: "B4", q: "The committee insisted that every applicant _____ the required documents.", opts: ["submits", "submitted", "submit", "submitting"], ans: 2, exp: "Subjunctive mood after 'insisted that' requires the base form of the verb ('submit')." },
+        { id: 21, portion: "B4", q: "No sooner had the lecture begun _____ the electricity went out.", opts: ["when", "than", "then", "while"], ans: 1, exp: "The correlative conjunction pair is always 'No sooner ... than'." },
+        { id: 22, portion: "B4", q: "Despite _____ several obstacles, the team completed the project successfully.", opts: ["encounter", "encountered", "encountering", "to encounter"], ans: 2, exp: "The preposition 'Despite' is followed by a gerund (-ing form): 'encountering'." },
+        { id: 23, portion: "B4", q: "The principal, together with the teachers, _____ attending the ceremony.", opts: ["are", "were", "is", "have been"], ans: 2, exp: "Phrases like 'together with' do not change the number of the singular subject ('The principal' -> 'is')." },
+        { id: 24, portion: "B4", q: "The evidence was insufficient to _____ the defendant's claim.", opts: ["substantiate", "deteriorate", "contradicting", "postpone"], ans: 0, exp: "Substantiate means to provide evidence to support or prove the truth of a claim." },
+        { id: 25, portion: "B4", q: "If he _____ more careful, he would not have made that mistake.", opts: ["was", "had been", "would be", "has been"], ans: 1, exp: "Past unreal conditional requires past perfect ('had been') in the 'if' clause." },
+        { id: 26, portion: "B4", q: "The speaker was criticised for making remarks that were completely _____ to the topic under discussion.", opts: ["pertinent", "relevant", "irrelevant", "appropriate"], ans: 2, exp: "Criticism implies the remarks were unrelated ('irrelevant') to the topic." },
+        { id: 27, portion: "B4", q: "The company decided to _____ its expansion plans because of financial uncertainty.", opts: ["accelerate", "postpone", "facilitate", "implement"], ans: 1, exp: "Financial uncertainty causes organizations to delay or 'postpone' expansion plans." },
+        { id: 28, portion: "B4", q: "She has been studying at this university _____ 2024.", opts: ["for", "from", "since", "during"], ans: 2, exp: "'Since' is used with a specific starting point in time (2024) in present perfect continuous tense." },
+        { id: 29, portion: "B4", q: "The more carefully you analyse a problem, _____ your solution is likely to be.", opts: ["most accurate", "the more accurate", "more accurately", "the accurate"], ans: 1, exp: "Parallel comparative structure: 'The more [adverb]..., the more [adjective]...'." },
+        { id: 30, portion: "B4", q: "The witness gave such a _____ account that the investigators found it difficult to establish what had actually happened.", opts: ["consistent", "contradictory", "precise", "credible"], ans: 1, exp: "A contradictory account contains conflicting details, making it hard to establish the truth." },
+        
+        // B5: COMPREHENSION - PASSAGE 1 (31-35)
+        { id: 31, portion: "B5", passage: "P1", q: "According to the passage, scientific discoveries generally emerge through:", opts: ["Immediate inspiration and intuition", "Repeated observation and experimentation", "Acceptance of established explanations", "Avoidance of unsuccessful experiments"], ans: 1, exp: "Paragraph 1 explicitly states discoveries emerge through 'prolonged observation, repeated experimentation and the willingness to question established explanations'." },
+        { id: 32, portion: "B5", passage: "P1", q: "What should researchers do when experimental results contradict an accepted theory?", opts: ["Ignore the results", "Reject all previous research", "Reconsider their assumptions", "Stop further experimentation"], ans: 2, exp: "Paragraph 1 states researchers are required to 'reconsider their assumptions rather than dismiss inconvenient findings'." },
+        { id: 33, portion: "B5", passage: "P1", q: "The phrase \"intellectual humility\" most nearly refers to:", opts: ["Recognising the limitations of one's knowledge", "Avoiding difficult scientific problems", "Accepting every opinion as correct", "Refusing to express conclusions"], ans: 0, exp: "Paragraph 2 explains intellectual humility as recognizing that conclusions remain open to revision when stronger evidence arises." },
+        { id: 34, portion: "B5", passage: "P1", q: "According to the passage, unsuccessful experiments can be useful because they:", opts: ["Guarantee immediate discoveries", "Eliminate the need for further research", "Reveal weaknesses in assumptions", "Prove that established theories are always wrong"], ans: 2, exp: "Paragraph 3 notes unsuccessful experiments are valuable 'when they reveal flaws in an assumption'." },
+        { id: 35, portion: "B5", passage: "P1", q: "Which statement best expresses the central idea?", opts: ["Scientific progress depends on accepting traditional theories.", "Scientific knowledge develops through evidence, testing and revision.", "Scientific discoveries are primarily accidental.", "Researchers should avoid changing their conclusions."], ans: 1, exp: "The entire passage emphasizes evidence-based evaluation, testing, and openness to revision." },
+        
+        // B5: COMPREHENSION - PASSAGE 2 (36-40)
+        { id: 36, portion: "B5", passage: "P2", q: "What is the main subject of the passage?", opts: ["The history of residential architecture", "The challenges and planning requirements of urbanisation", "The economic disadvantages of public transport", "The decline of rural communities"], ans: 1, exp: "The passage discusses rapid urban growth challenges and what effective urban planning requires." },
+        { id: 37, portion: "B5", passage: "P2", q: "According to the passage, increasing road capacity may:", opts: ["Permanently eliminate traffic congestion", "Encourage greater private vehicle use", "Reduce the need for urban planning", "Prevent cities from expanding"], ans: 1, exp: "Paragraph 2 states increasing road capacity 'can encourage more people to use private vehicles, eventually producing congestion once again'." },
+        { id: 38, portion: "B5", passage: "P2", q: "The word \"sustainable\" most nearly means:", opts: ["Capable of continuing over time", "Expensive to maintain", "Difficult to access", "Rapidly expanding"], ans: 0, exp: "In urban planning, sustainable means viable and capable of being maintained over the long term." },
+        { id: 39, portion: "B5", passage: "P2", q: "Which of the following is NOT specifically mentioned as an element of effective urban planning?", opts: ["Green spaces", "Waste management", "Public transport", "International tourism"], ans: 3, exp: "Paragraph 3 mentions public transport, green spaces, waste management, and residential areas—not international tourism." },
+        { id: 40, portion: "B5", passage: "P2", q: "The author suggests that successful urban development should primarily be evaluated by:", opts: ["The number of buildings constructed", "The geographical size of the city", "The quality and functionality of residents' environment", "The number of private vehicles owned by residents"], ans: 2, exp: "Paragraph 4 states a meaningful measure is 'whether the city provides a healthy, accessible and functional environment for its residents'." },
+        
+        // C1: ARITHMETIC (41-55)
+        { id: 41, portion: "C1", q: "Calculate: <strong>0.004 &times; 0.03</strong>", opts: ["0.0012", "0.00012", "0.000012", "0.0000012"], ans: 1, exp: "4 &times; 3 = 12. Total decimal places = 3 + 2 = 5 &rarr; 0.00012." },
+        { id: 42, portion: "C1", q: "What is the arithmetic mean of <strong>0, 2, 4, 6, 8 and 10</strong>?", opts: ["4", "5", "6", "7"], ans: 1, exp: "Sum = 0 + 2 + 4 + 6 + 8 + 10 = 30. Mean = 30 / 6 = 5." },
+        { id: 43, portion: "C1", q: "A laptop originally costs Rs. 5,000 and is sold for Rs. 4,250. What is the discount percentage?", opts: ["10%", "12%", "15%", "20%"], ans: 2, exp: "Discount = 5000 - 4250 = 750. Percentage = (750 / 5000) &times; 100 = 15%." },
+        { id: 44, portion: "C1", q: "Evaluate: <strong>|-7| + |3| - 5 + 1</strong>", opts: ["4", "5", "6", "8"], ans: 2, exp: "|-7| = 7 and |3| = 3. So 7 + 3 - 5 + 1 = 6." },
+        { id: 45, portion: "C1", q: "Find the value of x: <strong>4x - 18 = 2x + 8</strong>", opts: ["10", "11", "12", "13"], ans: 3, exp: "4x - 2x = 8 + 18 &rarr; 2x = 26 &rarr; x = 13." },
+        { id: 46, portion: "C1", q: "A completes a job in 12 days, while B completes the same job in 18 days. How long will they take working together?", opts: ["6 days", "7.2 days", "8 days", "9 days"], ans: 1, exp: "Combined rate = 1/12 + 1/18 = 5/36. Time = 36/5 = 7.2 days." },
+        { id: 47, portion: "C1", q: "Find the next number: <strong>2, 6, 18, 54, _____</strong>", opts: ["108", "126", "162", "216"], ans: 2, exp: "Each term is multiplied by 3: 54 &times; 3 = 162." },
+        { id: 48, portion: "C1", q: "A car travels at 72 km/h for 2 hours and 45 minutes. What distance does it cover?", opts: ["180 km", "192 km", "198 km", "216 km"], ans: 2, exp: "2 hours 45 mins = 2.75 hours. Distance = 72 &times; 2.75 = 198 km." },
+        { id: 49, portion: "C1", q: "A class contains 45 students. If 40% are girls, how many boys are there?", opts: ["18", "24", "27", "30"], ans: 2, exp: "Boys = 60% of 45 = 0.60 &times; 45 = 27." },
+        { id: 50, portion: "C1", q: "Evaluate using the correct order of operations: <strong>18 - 3 &times; 4 + 16 &divide; 8</strong>", opts: ["4", "8", "10", "14"], ans: 1, exp: "PEMDAS/BODMAS: 18 - (3 &times; 4) + (16 &divide; 8) = 18 - 12 + 2 = 8." },
+        { id: 51, portion: "C1", q: "Evaluate: <strong>|-3| + |3| + (-2)&sup2; + 2&sup2;</strong>", opts: ["10", "12", "14", "16"], ans: 2, exp: "3 + 3 + 4 + 4 = 14." },
+        { id: 52, portion: "C1", q: "Find the next term: <strong>3, 8, 18, 38, _____</strong>", opts: ["68", "72", "78", "88"], ans: 2, exp: "Differences double each step: +5, +10, +20, +40 &rarr; 38 + 40 = 78." },
+        { id: 53, portion: "C1", q: "Convert 7.5 metres into feet, given that 1 metre = 3.281 feet.", opts: ["23.6075", "24.6075", "25.6075", "26.6075"], ans: 1, exp: "7.5 &times; 3.281 = 24.6075 feet." },
+        { id: 54, portion: "C1", q: "Calculate: <strong>0.0006 &times; 0.005</strong>", opts: ["0.00003", "0.000003", "0.0000003", "0.00000003"], ans: 1, exp: "6 &times; 5 = 30. Total decimal places = 4 + 3 = 7 &rarr; 0.0000030 = 0.000003." },
+        { id: 55, portion: "C1", q: "What is the average of <strong>3, 5, 7, 9 and 11</strong>?", opts: ["5", "6", "7", "8"], ans: 2, exp: "For an evenly spaced sequence of 5 numbers, the average is the middle number: 7." },
+        
+        // C2: ALGEBRA AND FUNCTIONS (56-65)
+        { id: 56, portion: "C2", q: "Factorise: <strong>3ax + 6ay - 2bx - 4by</strong>", opts: ["(3a - 2b)(x + 2y)", "(3a + 2b)(x - 2y)", "(3a - 2b)(x - 2y)", "(3a + 2b)(x + 2y)"], ans: 0, exp: "Group terms: 3a(x + 2y) - 2b(x + 2y) = (3a - 2b)(x + 2y)." },
+        { id: 57, portion: "C2", q: "Simplify: <strong>5p - 3q + 2r - 2p + 7q - 5r</strong>", opts: ["3p + 4q - 3r", "7p + 4q + 3r", "3p - 10q + 7r", "7p + 4q - 3r"], ans: 0, exp: "(5p - 2p) + (-3q + 7q) + (2r - 5r) = 3p + 4q - 3r." },
+        { id: 58, portion: "C2", q: "Factorise: <strong>5x(2a - b) + 3(2a - b)</strong>", opts: ["(5x + 3)(2a - b)", "(5x - 3)(2a + b)", "(5x + 3)(2a + b)", "(5x - 3)(2a - b)"], ans: 0, exp: "Factor out the common binomial (2a - b) &rarr; (5x + 3)(2a - b)." },
+        { id: 59, portion: "C2", q: "If <strong>4x - 3y</strong> is subtracted from <strong>7x + 5y</strong>, the result is:", opts: ["3x + 2y", "11x + 2y", "3x + 8y", "11x + 8y"], ans: 2, exp: "(7x + 5y) - (4x - 3y) = 7x + 5y - 4x + 3y = 3x + 8y." },
+        { id: 60, portion: "C2", q: "Simplify: <strong>-2(3a - 4b) + 5(a + 2b)</strong>", opts: ["-a + 2b", "-a + 18b", "11a + 2b", "a + 18b"], ans: 1, exp: "-6a + 8b + 5a + 10b = -a + 18b." },
+        { id: 61, portion: "C2", q: "Find the sum of: <strong>(6x + 4y) + (3x - 7y)</strong>", opts: ["9x - 3y", "3x - 3y", "9x + 11y", "9x - 11y"], ans: 0, exp: "(6x + 3x) + (4y - 7y) = 9x - 3y." },
+        { id: 62, portion: "C2", q: "If a = 2, b = 3, c = 4, evaluate: <strong>2ab + 3ac - bc</strong>", opts: ["24", "28", "30", "36"], ans: 0, exp: "2(2)(3) + 3(2)(4) - (3)(4) = 12 + 24 - 12 = 24." },
+        { id: 63, portion: "C2", q: "Simplify: <strong>x/3 + x/4</strong>", opts: ["2x/7", "7x/12", "7x/7", "x/12"], ans: 1, exp: "Common denominator 12: 4x/12 + 3x/12 = 7x/12." },
+        { id: 64, portion: "C2", q: "What is the product of <strong>-5a</strong> and <strong>4b</strong>?", opts: ["20ab", "-20ab", "-9ab", "20a + b"], ans: 1, exp: "(-5a)(4b) = -20ab." },
+        { id: 65, portion: "C2", q: "If <strong>f(x) = 2x&sup2; - 3x + 4</strong>, find <strong>f(3)</strong>.", opts: ["11", "12", "13", "14"], ans: 2, exp: "f(3) = 2(3)&sup2; - 3(3) + 4 = 18 - 9 + 4 = 13." },
+        
+        // C3: GEOMETRY (66-70)
+        { id: 66, portion: "C3", q: "Two angles of a triangle measure 48 degrees and 67 degrees. What is the third angle?", opts: ["55 degrees", "60 degrees", "65 degrees", "75 degrees"], ans: 2, exp: "Sum of angles in a triangle = 180&deg;. Third angle = 180 - (48 + 67) = 65&deg;." },
+        { id: 67, portion: "C3", q: "Which pair of angles is supplementary?", opts: ["65 degrees, 115 degrees", "45 degrees, 55 degrees", "80 degrees, 90 degrees", "35 degrees, 125 degrees"], ans: 0, exp: "Supplementary angles sum to 180&deg;: 65&deg; + 115&deg; = 180&deg;." },
+        { id: 68, portion: "C3", q: "A right-angled triangle has perpendicular sides of 9 cm and 12 cm. Find its hypotenuse.", opts: ["13 cm", "14 cm", "15 cm", "16 cm"], ans: 2, exp: "By Pythagoras theorem: &radic;(9&sup2; + 12&sup2;) = &radic;(81 + 144) = &radic;225 = 15 cm." },
+        { id: 69, portion: "C3", q: "The perimeter of a rectangle is 64 cm and its area is 240 square cm. What is its shorter side?", opts: ["8 cm", "10 cm", "12 cm", "16 cm"], ans: 2, exp: "L + W = 32 and L &times; W = 240 &rarr; sides are 20 cm and 12 cm. Shorter side = 12 cm." },
+        { id: 70, portion: "C3", q: "Each side of a square is increased by 30%. What is the percentage increase in its area?", opts: ["30%", "60%", "69%", "90%"], ans: 2, exp: "New area factor = 1.30 &times; 1.30 = 1.69, representing a 69% increase." },
+        
+        // C4: EQUATIONS (71-75)
+        { id: 71, portion: "C4", q: "Find the roots of: <strong>x&sup2; - 7x + 12 = 0</strong>", opts: ["2, 6", "3, 4", "-3, -4", "1, 12"], ans: 1, exp: "(x - 3)(x - 4) = 0 &rarr; x = 3 or x = 4." },
+        { id: 72, portion: "C4", q: "Which of the following is NOT a quadratic equation?", opts: ["x&sup2; + 5x + 6 = 0", "2x&sup2; - 7x + 3 = 0", "x&sup3; - 4x + 1 = 0", "x&sup2; - 16 = 0"], ans: 2, exp: "x&sup3; - 4x + 1 = 0 has degree 3 (cubic equation), not degree 2." },
+        { id: 73, portion: "C4", q: "What is the degree of the polynomial? <strong>5x&#8308; - 3x&sup2; + 7x - 9</strong>", opts: ["1", "2", "3", "4"], ans: 3, exp: "The highest exponent of x in the polynomial is 4." },
+        { id: 74, portion: "C4", q: "Solve: <strong>3(2x - 1) = 15</strong>", opts: ["2", "3", "4", "5"], ans: 1, exp: "2x - 1 = 5 &rarr; 2x = 6 &rarr; x = 3." },
+        { id: 75, portion: "C4", q: "The graph of the equation <strong>2x + 3y = 12</strong> intersects the y-axis at which point?", opts: ["(6, 0)", "(0, 6)", "(0, 4)", "(4, 0)"], ans: 2, exp: "At the y-axis, x = 0 &rarr; 3y = 12 &rarr; y = 4 &rarr; (0, 4)." },
+        
+        // C5: STATISTICS (76-80)
+        { id: 76, portion: "C5", q: "Find the mean, median and mode respectively: <strong>2, 4, 4, 6, 8, 8, 8, 10</strong>", opts: ["6.25, 7, 8", "7, 6.25, 8", "6, 7, 8", "6.25, 8, 7"], ans: 0, exp: "Mean = 50/8 = 6.25; Median = (6 + 8)/2 = 7; Mode = 8 (occurs 3 times)." },
+        { id: 77, portion: "C5", q: "Find the arithmetic mean of: <strong>12, 15, 18, 21, 24</strong>", opts: ["16", "17", "18", "19"], ans: 2, exp: "Sum = 90. Mean = 90 / 5 = 18." },
+        { id: 78, portion: "C5", q: "Find the median of the following data: <strong>13, 7, 19, 5, 11, 17, 9</strong>", opts: ["9", "11", "13", "17"], ans: 1, exp: "Sorted: 5, 7, 9, 11, 13, 17, 19. The middle (4th) value is 11." },
+        { id: 79, portion: "C5", q: "Find the mode: <strong>4, 7, 9, 7, 12, 7, 15, 9</strong>", opts: ["4", "7", "9", "12"], ans: 1, exp: "7 appears three times, more frequently than any other value." },
+        { id: 80, portion: "C5", q: "What is the variance of the constant data set: <strong>6, 6, 6, 6, 6</strong>", opts: ["0", "1", "6", "36"], ans: 0, exp: "Every value equals the mean (6), so deviations are all 0 &rarr; variance = 0." }
+        ];
+        
+        // =====================================================================
+        // APPLICATION STATE
+        // =====================================================================
+        const state = {
+        candidateName: "",
+        fatherName: "",
+        rollNo: "MAJU-CS-" + Math.floor(1000 + Math.random() * 9000),
+        currentIdx: 0, // 0 to 79
+        answers: new Array(80).fill(null), // null or 0..3
+        marked: new Array(80).fill(false),
+        totalSeconds: 100 * 60, // 100 minutes
+        remainingSeconds: 100 * 60,
+        timerInterval: null,
+        examStarted: false,
+        examSubmitted: false,
+        violations: 0,
+        proctorLogs: []
+        };
+        
+        // Initialize preview roll number
+        document.getElementById("preview-roll").textContent = state.rollNo;
+        
+        // =====================================================================
+        // SCREEN 1: REGISTRATION & EXAM START
+        // =====================================================================
+        document.getElementById("start-exam-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const nameInput = document.getElementById("candidate-name");
+        const fatherInput = document.getElementById("candidate-father");
+        const nameError = document.getElementById("name-error");
+        
+        const cleanedName = nameInput.value.trim();
+        if (!cleanedName) {
+        nameError.classList.remove("hidden");
+        nameInput.focus();
+        return;
+        }
+        nameError.classList.add("hidden");
+        
+        state.candidateName = cleanedName;
+        state.fatherName = fatherInput.value.trim();
+        state.examStarted = true;
+        
+        // Update HUD
+        document.getElementById("hud-candidate-name").textContent = state.candidateName;
+        document.getElementById("hud-roll-no").textContent = state.rollNo;
+        document.getElementById("mon-name").textContent = state.candidateName;
+        
+        // Log session initialization
+        addProctorLog(`Session initialized for ${state.candidateName} (${state.rollNo}).`);
+        addProctorLog(`CBT Fullscreen & Focus Telemetry engaged.`);
+        
+        // Request fullscreen gently if supported
+        try {
+        if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+        }
+        } catch (err) {}
+        
+        // Switch Screens
+        document.getElementById("screen-intro").classList.add("hidden");
+        document.getElementById("screen-exam").classList.remove("hidden");
+        
+        buildPortionTabs();
+        buildQuestionPalette();
+        renderQuestion(0);
+        startTimer();
+        });
+        
+        // =====================================================================
+        // PROCTORING & ANTI-CHEAT MONITORING
+        // =====================================================================
+        function addProctorLog(message) {
+        const now = new Date();
+        const timeStr = now.toTimeString().split(" ")[0];
+        state.proctorLogs.unshift(`[${timeStr}] ${message}`);
+        renderProctorLogs();
+        }
+        
+        function renderProctorLogs() {
+        const container = document.getElementById("proctor-log-list");
+        if (!container) return;
+        container.innerHTML = state.proctorLogs
+        .map(log => `<div class="border-b border-slate-800/60 pb-1">${log}</div>`)
+        .join("");
+        }
+        
+        function handleVisibilityViolation(reason) {
+        if (!state.examStarted || state.examSubmitted) return;
+        state.violations += 1;
+        addProctorLog(`WARNING #${state.violations}: ${reason} at Q${state.currentIdx + 1}`);
+        
+        const subEl = document.getElementById("proctor-status-sub");
+        subEl.textContent = `${state.violations} Tab Warning${state.violations > 1 ? "s" : ""} • Logged`;
+        subEl.classList.remove("text-slate-400");
+        subEl.classList.add("text-rose-400");
+        
+        const monInt = document.getElementById("mon-integrity");
+        monInt.textContent = `${state.violations} Warning(s)`;
+        monInt.classList.remove("text-emerald-400");
+        monInt.classList.add("text-rose-400");
+        
+        document.getElementById("modal-violation-count").textContent = state.violations;
+        document.getElementById("modal-proctor-warning").classList.remove("hidden");
+        }
+        
+        document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+        handleVisibilityViolation("Browser tab switched or window hidden");
+        }
+        });
+        
+        function dismissProctorWarning() {
+        document.getElementById("modal-proctor-warning").classList.add("hidden");
+        }
+        
+        function toggleProctorModal(show) {
+        const modal = document.getElementById("modal-proctor-console");
+        if (show) {
+        document.getElementById("mon-q").textContent = `Q${state.currentIdx + 1} / 80`;
+        renderProctorLogs();
+        modal.classList.remove("hidden");
+        } else {
+        modal.classList.add("hidden");
+        }
+        }
+        
+        function sendLiveTelemetryToWhatsApp() {
+        const answeredCount = state.answers.filter(a => a !== null).length;
+        const minsLeft = Math.floor(state.remainingSeconds / 60);
+        const msg =
+        `*MAJU BS-CS LIVE PROCTOR TELEMETRY*\n` +
+        `Candidate: ${state.candidateName}\n` +
+        `Roll No: ${state.rollNo}\n` +
+        `Current Position: Q${state.currentIdx + 1} of 80\n` +
+        `Attempted: ${answeredCount}/80\n` +
+        `Time Remaining: ${minsLeft} mins\n` +
+        `Tab Switch Warnings: ${state.violations}\n` +
+        `System: Created by Sandesh`;
+        window.open(`https://wa.me/923005255713?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+        
+        // =====================================================================
+        // TIMER ENGINE (100 MINUTES)
+        // =====================================================================
+        function startTimer() {
+        updateTimerDisplay();
+        state.timerInterval = setInterval(() => {
+        if (state.remainingSeconds <= 0) {
+        clearInterval(state.timerInterval);
+        finalizeExam(true);
+        return;
+        }
+        state.remainingSeconds -= 1;
+        updateTimerDisplay();
+        }, 1000);
+        }
+        
+        function updateTimerDisplay() {
+        const mins = Math.floor(state.remainingSeconds / 60);
+        const secs = state.remainingSeconds % 60;
+        const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        const display = document.getElementById("timer-display");
+        const box = document.getElementById("timer-box");
+        
+        display.textContent = formatted;
+        
+        if (state.remainingSeconds <= 300) {
+        // Under 5 minutes: Crimson alert
+        display.className = "font-mono text-base sm:text-lg font-bold text-rose-400 leading-tight animate-pulse";
+        box.className = "flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-rose-950/60 border border-rose-500/60";
+        } else if (state.remainingSeconds <= 900) {
+        // Under 15 minutes: Amber warning
+        display.className = "font-mono text-base sm:text-lg font-bold text-amber-400 leading-tight";
+        box.className = "flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-950/40 border border-amber-500/50";
+        }
+        }
+        
+        // =====================================================================
+        // NAVIGATION, PORTION TABS & QUESTION RENDERING
+        // =====================================================================
+        function buildPortionTabs() {
+        const container = document.getElementById("portion-tabs");
+        container.innerHTML = PORTIONS.map(p => `
+        <button
+        type="button"
+        id="tab-${p.id}"
+        onclick="jumpToQuestion(${p.start - 1})"
+        class="portion-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-800 bg-obsidian-950/80 text-slate-300 hover:border-gold-500/50 transition cursor-pointer"
+        >
+        ${p.label} <span class="text-[10px] font-mono opacity-70">(${p.start}–${p.end})</span>
+        </button>
+        `).join("");
+        }
+        
+        function buildQuestionPalette() {
+        const grid = document.getElementById("question-palette-grid");
+        grid.innerHTML = PORTIONS.map(p => {
+        let buttonsHtml = "";
+        for (let qNum = p.start; qNum <= p.end; qNum++) {
+        const idx = qNum - 1;
+        buttonsHtml += `
+        <button
+        type="button"
+        id="pal-btn-${idx}"
+        onclick="jumpToQuestion(${idx})"
+        class="h-8 rounded-lg font-mono text-xs font-semibold border border-slate-800 bg-obsidian-950 text-slate-300 hover:border-gold-400 transition cursor-pointer"
+        >
+        ${qNum}
+        </button>
+        `;
+        }
+        return `
+        <div>
+        <div class="text-[11px] font-semibold text-slate-400 mb-1.5 flex items-center justify-between">
+        <span>${p.label}</span>
+        <span class="font-mono text-[10px] text-slate-500">Q${p.start}–${p.end}</span>
+        </div>
+        <div class="grid grid-cols-5 gap-1.5">
+        ${buttonsHtml}
+        </div>
+        </div>
+        `;
+        }).join("");
+        }
+        
+        function updatePaletteAndTabs() {
+        const currentQ = QUESTIONS[state.currentIdx];
+        
+        // Update portion tabs highlight
+        PORTIONS.forEach(p => {
+        const tab = document.getElementById(`tab-${p.id}`);
+        if (!tab) return;
+        if (p.id === currentQ.portion) {
+        tab.className = "portion-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border border-gold-400 bg-gold-500/20 text-gold-300 shadow-gold-sm transition cursor-pointer";
+        } else {
+        tab.className = "portion-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-800 bg-obsidian-950/80 text-slate-300 hover:border-gold-500/50 transition cursor-pointer";
+        }
+        });
+        
+        // Update 80 palette buttons
+        let answeredCount = 0;
+        let markedCount = 0;
+        
+        for (let i = 0; i < 80; i++) {
+        const btn = document.getElementById(`pal-btn-${i}`);
+        if (!btn) continue;
+        
+        const isAnswered = state.answers[i] !== null;
+        const isMarked = state.marked[i];
+        const isCurrent = i === state.currentIdx;
+        
+        if (isAnswered) answeredCount++;
+        if (isMarked) markedCount++;
+        
+        let baseClasses = "h-8 rounded-lg font-mono text-xs font-semibold transition cursor-pointer ";
+        if (isMarked) {
+        baseClasses += "bg-amber-500 text-obsidian-950 border border-amber-400 ";
+        } else if (isAnswered) {
+        baseClasses += "bg-emerald-600 text-white border border-emerald-400 ";
+        } else {
+        baseClasses += "bg-obsidian-950 text-slate-300 border border-slate-800 hover:border-slate-600 ";
+        }
+        
+        if (isCurrent) {
+        baseClasses += "ring-2 ring-gold-400 ring-offset-1 ring-offset-obsidian-900 scale-105 ";
+        }
+        
+        btn.className = baseClasses;
+        }
+        
+        document.getElementById("count-answered").textContent = answeredCount;
+        document.getElementById("count-marked").textContent = markedCount;
+        document.getElementById("count-unanswered").textContent = 80 - answeredCount;
+        document.getElementById("palette-progress").textContent = `${answeredCount} / 80 Answered`;
+        }
+        
+        function renderQuestion(idx) {
+        state.currentIdx = idx;
+        const item = QUESTIONS[idx];
+        const portionObj = PORTIONS.find(p => p.id === item.portion);
+        
+        // Update Header Badges
+        document.getElementById("q-section-badge").textContent = portionObj.label;
+        document.getElementById("q-main-section").textContent = portionObj.section;
+        document.getElementById("q-number").textContent = item.id;
+        document.getElementById("q-text").innerHTML = item.q;
+        
+        // Status Pill
+        const statusPill = document.getElementById("q-status-pill");
+        if (state.marked[idx]) {
+        statusPill.textContent = "Marked for Review";
+        statusPill.className = "text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40";
+        } else if (state.answers[idx] !== null) {
+        statusPill.textContent = "Answered";
+        statusPill.className = "text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+        } else {
+        statusPill.textContent = "Not Answered";
+        statusPill.className = "text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300";
+        }
+        
+       // Comprehension Passage Handling (B5: Q31-40)
+       const passageBox = document.getElementById("passage-container");
+       if (item.passage && PASSAGES[item.passage]) {
+       const pData = PASSAGES[item.passage];
+       document.getElementById("passage-title").textContent = pData.title;
+       document.getElementById("passage-body").innerHTML = pData.paragraphs
+       .map(para => `<p>${para}</p>`)
+       .join("");
+       passageBox.classList.remove("hidden");
+       } else {
+       passageBox.classList.add("hidden");
+       }
+       
+       // Render Options A, B, C, D
+       const letters = ["A", "B", "C", "D"];
+       const optionsList = document.getElementById("options-list");
+       optionsList.innerHTML = item.opts
+       .map((optText, optIdx) => {
+       const isSelected = state.answers[idx] === optIdx;
+       return `
+       <div
+       onclick="selectOption(${optIdx})"
+       class="option-card ${isSelected ? "selected" : ""} flex items-center gap-4 p-4 rounded-2xl border border-slate-800 bg-obsidian-950/75 cursor-pointer"
+       >
+       <div class="w-9 h-9 rounded-xl font-mono text-sm font-bold flex items-center justify-center shrink-0 transition ${
+       isSelected
+       ? "bg-gold-500 text-obsidian-950 shadow-gold-sm"
+       : "bg-obsidian-900 text-slate-300 border border-slate-700"
+       }">
+       ${letters[optIdx]}
+       </div>
+       <div class="text-sm sm:text-base text-slate-100 font-medium">${optText}</div>
+       </div>
+       `;
+       })
+       .join("");
+       
+       // Update Navigation Buttons
+       document.getElementById("btn-prev").disabled = idx === 0;
+       document.getElementById("btn-next").innerHTML =
+       idx === 79 ? "Save & Review Submit &rarr;" : "Save & Next &rarr;";
+       document.getElementById("btn-mark").textContent = state.marked[idx]
+       ? "Unmark Review"
+       : "Mark for Review";
+       
+       updatePaletteAndTabs();
+       }
+       
+       function selectOption(optIdx) {
+       state.answers[state.currentIdx] = optIdx;
+       renderQuestion(state.currentIdx);
+       }
+       
+       function clearResponse() {
+       state.answers[state.currentIdx] = null;
+       renderQuestion(state.currentIdx);
+       }
+       
+       function toggleMarkReview() {
+       state.marked[state.currentIdx] = !state.marked[state.currentIdx];
+       renderQuestion(state.currentIdx);
+       }
+       
+       function prevQuestion() {
+       if (state.currentIdx > 0) {
+       renderQuestion(state.currentIdx - 1);
+       }
+       }
+       
+       function nextQuestion() {
+       if (state.currentIdx < 79) {
+       renderQuestion(state.currentIdx + 1);
+       } else {
+       openSubmitConfirm();
+       }
+       }
+       
+       function jumpToQuestion(idx) {
+       if (idx >= 0 && idx < 80) {
+       renderQuestion(idx);
+       }
+       }
+       
+       // Keyboard shortcuts (A, B, C, D, Left/Right Arrows)
+       document.addEventListener("keydown", function (e) {
+       if (!state.examStarted || state.examSubmitted) return;
+       if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+       
+       const key = e.key.toUpperCase();
+       if (key === "A") selectOption(0);
+       else if (key === "B") selectOption(1);
+       else if (key === "C") selectOption(2);
+       else if (key === "D") selectOption(3);
+       else if (e.key === "ArrowRight") nextQuestion();
+       else if (e.key === "ArrowLeft") prevQuestion();
+       });
+       
+       // =====================================================================
+       // SUBMISSION & EVALUATION ENGINE
+       // =====================================================================
+       function openSubmitConfirm() {
+       const answered = state.answers.filter(a => a !== null).length;
+       const marked = state.marked.filter(Boolean).length;
+       document.getElementById("conf-answered").textContent = answered;
+       document.getElementById("conf-unanswered").textContent = 80 - answered;
+       document.getElementById("conf-marked").textContent = marked;
+       document.getElementById("modal-submit-confirm").classList.remove("hidden");
+       }
+       
+       function closeSubmitConfirm() {
+       document.getElementById("modal-submit-confirm").classList.add("hidden");
+       }
+       
+       let latestWhatsAppSummary = "";
+       
+       function finalizeExam(autoTimeout) {
+       if (state.examSubmitted) return;
+       state.examSubmitted = true;
+       clearInterval(state.timerInterval);
+       closeSubmitConfirm();
+       document.getElementById("modal-proctor-warning").classList.add("hidden");
+       document.getElementById("modal-proctor-console").classList.add("hidden");
+       
+       // Exit fullscreen cleanly if active
+       try {
+       if (document.fullscreenElement && document.exitFullscreen) {
+       document.exitFullscreen().catch(() => {});
+       }
+       } catch (err) {}
+       
+       // Calculate Scores
+       let totalCorrect = 0;
+       let verbalCorrect = 0;
+       let quantCorrect = 0;
+       
+       const portionStats = PORTIONS.map(p => ({
+       ...p,
+       total: p.end - p.start + 1,
+       correct: 0
+       }));
+       
+       QUESTIONS.forEach((q, idx) => {
+       const userAns = state.answers[idx];
+       const isCorrect = userAns === q.ans;
+       if (isCorrect) {
+       totalCorrect++;
+       if (q.id <= 40) verbalCorrect++;
+       else quantCorrect++;
+       
+       const pStat = portionStats.find(ps => ps.id === q.portion);
+       if (pStat) pStat.correct++;
+       }
+       });
+       
+       const percentage = ((totalCorrect / 80) * 100).toFixed(1);
+       const elapsedSeconds = state.totalSeconds - state.remainingSeconds;
+       const elMins = Math.floor(elapsedSeconds / 60);
+       const elSecs = elapsedSeconds % 60;
+       const timeTakenStr = `${elMins}m ${elSecs}s${autoTimeout ? " (Auto-Submitted)" : ""}`;
+       
+       // Merit Remark
+       let remark = "Needs Improvement";
+       if (percentage >= 80) remark = "Outstanding • Top Merit";
+       else if (percentage >= 65) remark = "Strong • Admission Eligible";
+       else if (percentage >= 50) remark = "Qualified • Pass";
+       
+       // Populate Result Screen UI
+       document.getElementById("res-name").textContent = state.candidateName;
+       document.getElementById("res-roll").textContent = state.rollNo;
+       document.getElementById("res-time").textContent = timeTakenStr;
+       
+       const proctorEl = document.getElementById("res-proctor");
+       if (state.violations === 0) {
+       proctorEl.textContent = "Verified Clean (0 Warnings)";
+       proctorEl.className = "text-sm font-semibold text-emerald-400 mt-0.5";
+       } else {
+       proctorEl.textContent = `${state.violations} Tab Warning(s) Logged`;
+       proctorEl.className = "text-sm font-semibold text-amber-400 mt-0.5";
+       }
+       
+       document.getElementById("res-score").textContent = totalCorrect;
+       document.getElementById("res-percentage").textContent = `${percentage}%`;
+       document.getElementById("res-remark").textContent = remark;
+       
+       document.getElementById("res-verbal-score").textContent = `${verbalCorrect} / 40`;
+       document.getElementById("res-verbal-pct").textContent = `${((verbalCorrect / 40) * 100).toFixed(0)}%`;
+       
+       document.getElementById("res-quant-score").textContent = `${quantCorrect} / 40`;
+       document.getElementById("res-quant-pct").textContent = `${((quantCorrect / 40) * 100).toFixed(0)}%`;
+       
+       // Portion Breakdown Cards
+       document.getElementById("res-portions-grid").innerHTML = portionStats
+       .map(ps => `
+       <div class="bg-obsidian-950/70 border border-slate-800 rounded-xl p-3">
+       <div class="text-[11px] font-semibold text-slate-300 truncate" title="${ps.label}">${ps.label}</div>
+       <div class="font-mono text-sm font-bold text-gold-400 mt-1">${ps.correct} / ${ps.total}</div>
+       </div>
+       `)
+       .join("");
+       
+       // Build Structured WhatsApp Message for +923005255713
+       const portionLines = portionStats
+       .map(ps => `• ${ps.label}: ${ps.correct}/${ps.total}`)
+       .join("\n");
+       
+       latestWhatsAppSummary =
+       `*MAJU BS COMPUTER SCIENCE — MOCK TEST RESULT*\n` +
+       `----------------------------------------\n` +
+       `*Candidate:* ${state.candidateName}\n` +
+       (state.fatherName ? `*Father/Seat:* ${state.fatherName}\n` : "") +
+       `*Roll No:* ${state.rollNo}\n` +
+       `*Total Score:* ${totalCorrect} / 80 (${percentage}%)\n` +
+       `*Status:* ${remark}\n` +
+       `*Time Taken:* ${timeTakenStr}\n` +
+       `*Proctoring:* ${state.violations === 0 ? "Clean (0 Warnings)" : state.violations + " Tab Warning(s)"}\n` +
+       `----------------------------------------\n` +
+       `*Section B (Verbal):* ${verbalCorrect}/40\n` +
+       `*Section C (Quantitative):* ${quantCorrect}/40\n\n` +
+       `*Portion Breakdown:*\n${portionLines}\n` +
+       `----------------------------------------\n` +
+       `_CBT System Created by Sandesh_`;
+       
+       // Render Full Answer Key Review
+       renderReviewList("all");
+       
+       // Switch to Result Screen
+       document.getElementById("screen-exam").classList.add("hidden");
+       document.getElementById("screen-result").classList.remove("hidden");
+       window.scrollTo({ top: 0, behavior: "smooth" });
+       }
+       
+       function sendResultToWhatsApp() {
+       const url = `https://wa.me/923005255713?text=${encodeURIComponent(latestWhatsAppSummary)}`;
+       window.open(url, "_blank");
+       }
+       
+       function copyResultText() {
+       const tempArea = document.createElement("textarea");
+       tempArea.value = latestWhatsAppSummary;
+       document.body.appendChild(tempArea);
+       tempArea.select();
+       document.execCommand("copy");
+       document.body.removeChild(tempArea);
+       
+       const btn = document.getElementById("btn-copy-result");
+       const orig = btn.textContent;
+       btn.textContent = "Copied to Clipboard!";
+       btn.classList.add("border-emerald-500", "text-emerald-400");
+       setTimeout(() => {
+       btn.textContent = orig;
+       btn.classList.remove("border-emerald-500", "text-emerald-400");
+       }, 2200);
+       }
+       
+       // =====================================================================
+       // ANSWER KEY & EXPLANATION REVIEW RENDERER
+       // =====================================================================
+       function filterReview(mode) {
+       document.querySelectorAll(".review-filter-btn").forEach(btn => {
+       if (btn.dataset.filter === mode) {
+       btn.className = "review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold-500 text-obsidian-950 cursor-pointer";
+       } else {
+       btn.className = "review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-950 text-slate-300 border border-slate-800 cursor-pointer";
+       }
+       });
+       renderReviewList(mode);
+       }
+       
+       function renderReviewList(filterMode) {
+       const letters = ["A", "B", "C", "D"];
+       const container = document.getElementById("review-list");
+       
+       const filtered = QUESTIONS.map((q, idx) => ({ q, idx, userAns: state.answers[idx] }))
+       .filter(item => {
+       const isCorrect = item.userAns === item.q.ans;
+       if (filterMode === "correct") return isCorrect;
+       if (filterMode === "wrong") return !isCorrect;
+       return true;
+       });
+       
+       if (filtered.length === 0) {
+       container.innerHTML = `<div class="text-center py-8 text-sm text-slate-400">No questions match this filter.</div>`;
+       return;
+       }
+       
+       container.innerHTML = filtered
+       .map(({ q, userAns }) => {
+       const isCorrect = userAns === q.ans;
+       const isSkipped = userAns === null;
+       const userText = isSkipped ? "Not Attempted" : `${letters[userAns]}. ${q.opts[userAns]}`;
+       const correctText = `${letters[q.ans]}. ${q.opts[q.ans]}`;
+       
+       return `
+       <div class="p-4 rounded-2xl bg-obsidian-950/75 border ${
+       isCorrect ? "border-emerald-500/30" : "border-rose-500/30"
+       }">
+       <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+       <span class="text-xs font-mono font-bold text-gold-400">Q${q.id} • ${q.portion}</span>
+       <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+       isCorrect
+       ? "bg-emerald-500/15 text-emerald-400"
+       : isSkipped
+       ? "bg-slate-800 text-slate-400"
+       : "bg-rose-500/15 text-rose-400"
+       }">
+       ${isCorrect ? "Correct (+1)" : isSkipped ? "Skipped (0)" : "Incorrect (0)"}
+       </span>
+       </div>
+       <p class="text-sm text-white font-medium mb-2.5">${q.q}</p>
+       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+       <div class="px-3 py-2 rounded-xl bg-obsidian-900 border border-slate-800">
+       <span class="text-slate-400">Your Response: </span>
+       <span class="${isCorrect ? "text-emerald-400 font-semibold" : "text-rose-300 font-semibold"}">${userText}</span>
+       </div>
+       <div class="px-3 py-2 rounded-xl bg-obsidian-900 border border-emerald-500/25">
+       <span class="text-slate-400">Correct Answer: </span>
+       <span class="text-emerald-400 font-semibold">${correctText}</span>
+       </div>
+       </div>
+       <p class="text-xs text-slate-400 mt-2"><strong class="text-slate-300">Explanation:</strong> ${q.exp}</p>
+       </div>
+       `;
+       })
+       .join("");
+       }
+       </script>
+       </body>
+       </html>
 
-        <!-- RESULTS SCREEN -->
-        <div class="card" id="results-screen">
-            <div class="results-header-container">
-                <div class="results-header-icon">
-                    <i class="fa-solid fa-award"></i>
-                </div>
-                <h2>Assessment Completed</h2>
-                <p class="subtitle">Review telemetry analytics and student mistake corrections below.</p>
-            </div>
-            
-            <div class="candidate-summary" id="result-candidate-info">
-                Candidate: Student Name
-            </div>
-
-            <!-- Teacher Live Telemetry Monitor Box -->
-            <div class="teacher-monitor-box">
-            <h4><i class="fa-solid fa-chalkboard-user"></i> Mentor Live Telemetry & Audit Report</h4>
-            <p id="live-telemetry-text">Live tracking complete. Student completed the assessment within allocated time parameters. All live marks recorded successfully.</p>
-            </div>
-            
-            <div class="score-card-container">
-            <div class="score-metric-card">
-            <h3 id="res-score">0 / 50</h3>
-            <p>Total Marks</p>
-            </div>
-            <div class="score-metric-card">
-            <h3 id="res-percentage">0%</h3>
-            <p>Percentage</p>
-            </div>
-            <div class="score-metric-card">
-            <h3 id="res-status" style="color: var(--success);">Passed</h3>
-            <p>Final Status</p>
-            </div>
-            </div>
-            
-            <!-- Detailed Missed Questions Review Section -->
-            <h3 class="review-section-title"><i class="fa-solid fa-book-open-reader"></i> Teacher Review: Error Analysis & Explanations</h3>
-            <div id="mistakes-review-container">
-            <!-- Injected via JS -->
-            </div>
-            
-            <button class="btn-luxury" onclick="location.reload()" style="margin-top: 2rem;">
-            <i class="fa-solid fa-rotate-right"></i> Start New Session
-            </button>
-            </div>
-            
-            </div>
-            
-            <!-- Footer -->
-            <footer>
-            <p>&copy; 2026 S & A Tuitions (Cambridge Section). All Rights Reserved. English Department Professional Platform.</p>
-            </footer>
-            
-            <!-- JavaScript Engine with Live Mentor Tracking & Detailed Explanations -->
-            <script>
-            // Master Question Bank: 50 Questions covering Unit 1, 2, and 3
-            const masterQuestions = [
-            // UNIT 1: "Where We Live Now" (Grammar & Vocab)
-            {
-            q: "Which word in the sentence is a verb?\n\"The children played in the park.\"",
-            options: ["children", "played", "park", "the"],
-            answer: 1,
-            chapter: "Unit 1: Parts of Speech",
-            explanation: "'Played' is an action word, making it the verb in this sentence."
-            },
-            {
-            q: "Identify the compound adjective in this sentence:\n\"He works in a well-known company.\"",
-            options: ["works in", "company", "well-known", "he works"],
-            answer: 2,
-            chapter: "Unit 1: Compound Adjectives",
-            explanation: "'Well-known' is a compound adjective formed by joining two words with a hyphen to modify the noun company."
-            },
-            {
-            q: "In the sentence, \"The barking dog woke the neighbors,\" what is \"barking\"?",
-            options: ["Gerund", "Present Participle", "Preposition", "Conjunction"],
-            answer: 1,
-            chapter: "Unit 1: Participles",
-            explanation: "'Barking' functions as an adjective modifying the noun 'dog', which makes it a present participle."
-            },
-            {
-            q: "In the sentence, \"Swimming is my favorite hobby,\" what is \"Swimming\"?",
-            options: ["Present Participle", "Gerund", "Infinitive", "Verb"],
-            answer: 1,
-            chapter: "Unit 1: Gerunds",
-            explanation: "'Swimming' is an -ing form acting as the subject noun of the sentence, which is a gerund."
-            },
-            {
-            q: "Choose the correct conjunction:\n\"She wanted to go for a walk, ___ it started to rain.\"",
-            options: ["so", "but", "because", "or"],
-            answer: 1,
-            chapter: "Unit 1: Conjunctions",
-            explanation: "'But' is used to connect two contrasting clauses (wanting to go vs. rain starting)."
-            },
-            {
-            q: "Identify the type of sentence:\n\"Please close the door quietly.\"",
-            options: ["Assertive / Declarative", "Interrogative", "Imperative", "Exclamatory"],
-            answer: 2,
-            chapter: "Unit 1: Sentence Types",
-            explanation: "An imperative sentence gives a request, command, or instruction."
-            },
-            {
-            q: "Identify the type of sentence:\n\"What a beautiful sunset!\"",
-            options: ["Imperative", "Exclamatory", "Interrogative", "Declarative"],
-            answer: 1,
-            chapter: "Unit 1: Sentence Types",
-            explanation: "An exclamatory sentence expresses strong emotion and ends with an exclamation mark."
-            },
-            {
-            q: "Which tense is used here?\n\"She writes a story every weekend.\"",
-            options: ["Simple Past Tense", "Simple Present Tense", "Present Continuous Tense", "Simple Future Tense"],
-            answer: 1,
-            chapter: "Unit 1: Tenses",
-            explanation: "'Writes' indicates a regular habit or routine, which is the simple present tense."
-            },
-            {
-            q: "Complete the sentence with the correct simple future form:\n\"We ___ the zoo next Sunday.\"",
-            options: ["visited", "visit", "will visit", "visiting"],
-            answer: 2,
-            chapter: "Unit 1: Tenses",
-            explanation: "'Will visit' expresses an action scheduled to happen in the future."
-            },
-            {
-            q: "Choose the simple past form of \"teach\":",
-            options: ["Teached", "Taught", "Teaching", "Will teach"],
-            answer: 1,
-            chapter: "Unit 1: Irregular Verbs",
-            explanation: "'Taught' is the correct irregular simple past tense form of 'teach'."
-            },
-            {
-            q: "Living alone in a remote area without modern facilities is often called living in the:",
-            options: ["City", "Wilderness", "Suburb", "Market"],
-            answer: 1,
-            chapter: "Unit 1: Vocabulary",
-            explanation: "Living in the 'wilderness' refers to remote, natural, unpopulated areas without modern city amenities."
-            },
-            {
-            q: "Which word means \"a person who lives in a specific place\"?",
-            options: ["Visitor", "Inhabitant", "Traveler", "Tourist"],
-            answer: 1,
-            chapter: "Unit 1: Vocabulary",
-            explanation: "An 'inhabitant' is a permanent resident or person living in a given place."
-            },
-            {
-            q: "Which word is a synonym for \"shelter\"?",
-            options: ["Danger", "Refuge / Protection", "Food", "Journey"],
-            answer: 1,
-            chapter: "Unit 1: Vocabulary",
-            explanation: "A 'refuge' provides shelter, safety, and protection from harm."
-            },
-            {
-            q: "What is a \"lucky escape\"?",
-            options: ["Winning a game", "Narrowly avoiding danger or disaster", "Planning a holiday", "Losing something valuable"],
-            answer: 1,
-            chapter: "Unit 1: Vocabulary",
-            explanation: "A lucky escape means narrowly dodging a dangerous or hazardous situation safely."
-            },
-            {
-            q: "An account written about a personal experience in sequence is called a:",
-            options: ["Narrative writing", "Formal letter", "Summary", "Poem"],
-            answer: 0,
-            chapter: "Unit 1: Writing",
-            explanation: "Narrative writing tells a story or recounts personal experiences in chronological sequence."
-            },
-            
-            // UNIT 2: "The Sea" (Grammar & Vocab)
-            {
-            q: "How many syllables are in the word \"Beautiful\"?",
-            options: ["2", "3", "4", "1"],
-            answer: 1,
-            chapter: "Unit 2: Syllables",
-            explanation: "Beau-ti-ful is broken into 3 distinct spoken syllable beats."
-            },
-            {
-            q: "How many syllables are in the word \"Ocean\"?",
-            options: ["1", "2", "3", "4"],
-            answer: 1,
-            chapter: "Unit 2: Syllables",
-            explanation: "O-cean has 2 spoken syllables."
-            },
-            {
-            q: "Choose the correct comparative degree:\n\"The Pacific Ocean is ___ than the Arctic Ocean.\"",
-            options: ["deep", "deeper", "deepest", "more deep"],
-            answer: 1,
-            chapter: "Unit 2: Adjectives",
-            explanation: "Comparatives comparing two items use '-er' ('deeper')."
-            },
-            {
-            q: "Choose the correct superlative degree:\n\"Everest is the ___ mountain peak in the world.\"",
-            options: ["high", "higher", "highest", "most high"],
-            answer: 2,
-            chapter: "Unit 2: Adjectives",
-            explanation: "Superlatives comparing a noun against all others use '-est' ('highest')."
-            },
-            {
-            q: "Which sentence uses correct direct speech punctuation?",
-            options: [
-            "He said, \"I love swimming.\"",
-            "He said \"I love swimming\".",
-            "He said, I love swimming.",
-            "\"He said, I love swimming\""
-            ],
-            answer: 0,
-            chapter: "Unit 2: Direct Speech",
-            explanation: "Direct speech requires a comma after the reporting verb and quotation marks enclosing the spoken words with terminal punctuation inside."
-            },
-            {
-            q: "Identify the tense:\n\"The shark was swimming near the shore.\"",
-            options: ["Present Progressive", "Past Progressive", "Future Progressive", "Simple Past"],
-            answer: 1,
-            chapter: "Unit 2: Tenses",
-            explanation: "'Was swimming' uses past auxiliary 'was' + -ing verb, representing past progressive."
-            },
-            {
-            q: "Complete the future progressive sentence:\n\"At 5 PM tomorrow, we ___ across the lake.\"",
-            options: ["will sail", "will be sailing", "sailed", "are sailing"],
-            answer: 1,
-            chapter: "Unit 2: Tenses",
-            explanation: "Future progressive uses 'will be' + verb-ing ('will be sailing')."
-            },
-            {
-            q: "Which phrase introduces direct reporting words correctly?",
-            options: ["Said she, \"Wait for me!\"", "She said, \"Wait for me!\"", "She \"said wait for me!\"", "She said wait, \"for me!\""],
-            answer: 1,
-            chapter: "Unit 2: Direct Speech",
-            explanation: "Subject + reporting verb + comma + quotation marks is the correct English structure."
-            },
-            {
-            q: "A sudden, unexpected meeting with a dangerous marine animal is called an:",
-            options: ["Encounter", "Excursion", "Expedition", "Escape"],
-            answer: 0,
-            chapter: "Unit 2: Vocabulary",
-            explanation: "An 'encounter' is a sudden or unexpected meeting."
-            },
-            {
-            q: "Sharks are classified as marine:",
-            options: ["Mammals", "Predators", "Herbivores", "Insects"],
-            answer: 1,
-            chapter: "Unit 2: Vocabulary",
-            explanation: "Sharks are aquatic carnivorous predators."
-            },
-            {
-            q: "Which word describes extremely large ocean waves?",
-            options: ["Ripples", "Tides", "Tremendous / Giant waves", "Currents"],
-            answer: 2,
-            chapter: "Unit 2: Vocabulary",
-            explanation: "Tremendous or giant waves represent massive oceanic swells."
-            },
-            {
-            q: "What is the main purpose of writing a text summary?",
-            options: ["To add extra imaginary details", "To state the main points briefly", "To rewrite every single line", "To list all difficult spelling words"],
-            answer: 1,
-            chapter: "Unit 2: Comprehension Skills",
-            explanation: "A summary condenses a text to capture only its core main points concisely."
-            },
-            {
-            q: "Which sensory word relates to the sea sound?",
-            options: ["Roaring waves", "Bright sun", "Salty water", "Rough sand"],
-            answer: 0,
-            chapter: "Unit 2: Sensory Imagery",
-            explanation: "'Roaring' appeals directly to the sense of sound (auditory imagery)."
-            },
-            
-            // UNIT 3: "The Red Letter Day" (Grammar, Vocab & Letter Writing)
-            {
-            q: "Which word in this sentence is an adverb?\n\"The sailor moved carefully on the slippery deck.\"",
-            options: ["sailor", "moved", "carefully", "slippery"],
-            answer: 2,
-            chapter: "Unit 3: Adverbs",
-            explanation: "'Carefully' describes how the action was performed, making it an adverb of manner."
-            },
-            {
-            q: "What type of adverb is \"yesterday\" in \"We met yesterday\"?",
-            options: ["Adverb of Manner", "Adverb of Place", "Adverb of Time", "Adverb of Frequency"],
-            answer: 2,
-            chapter: "Unit 3: Adverbs",
-            explanation: "'Yesterday' specifies when an action occurred, which is an adverb of time."
-            },
-            {
-            q: "Identify the qualifier in this sentence:\n\"The test was extremely difficult.\"",
-            options: ["test", "was", "extremely", "difficult"],
-            answer: 2,
-            chapter: "Unit 3: Qualifiers",
-            explanation: "'Extremely' is a qualifier that intensifies the adjective 'difficult'."
-            },
-            {
-            q: "Identify the present perfect tense sentence:",
-            options: ["She writes a letter.", "She wrote a letter.", "She has written a letter.", "She will write a letter."],
-            answer: 2,
-            chapter: "Unit 3: Perfect Tenses",
-            explanation: "Present perfect uses 'has/have' + past participle ('has written')."
-            },
-            {
-            q: "Complete with the past perfect tense:\n\"Before the rain started, they ___ their work.\"",
-            options: ["finished", "had finished", "have finished", "will have finished"],
-            answer: 1,
-            chapter: "Unit 3: Perfect Tenses",
-            explanation: "Past perfect uses 'had' + past participle ('had finished') to show an action completed before another in the past."
-            },
-            {
-            q: "Complete with the future perfect tense:\n\"By next month, I ___ my sixth-grade exams.\"",
-            options: ["will finish", "will have finished", "finished", "have finished"],
-            answer: 1,
-            chapter: "Unit 3: Perfect Tenses",
-            explanation: "Future perfect uses 'will have' + past participle ('will have finished')."
-            },
-            {
-            q: "Words that sound the same but have different spellings and meanings (e.g., sea / see) are called:",
-            options: ["Homographs", "Homophones", "Synonyms", "Antonyms"],
-            answer: 1,
-            chapter: "Unit 3: Homophones",
-            explanation: "Homophones sound identical but differ in spelling and meaning."
-            },
-            {
-            q: "Words that have the same spelling but different meanings (e.g., bark of a tree / dog's bark) are called:",
-            options: ["Homophones", "Homographs", "Acronyms", "Prefix"],
-            answer: 1,
-            chapter: "Unit 3: Homographs",
-            explanation: "Homographs share identical spelling but have different meanings and sometimes pronunciation."
-            },
-            {
-            q: "Choose the correct homophone pair:\n\"I can ___ the blue ___ from the cliff.\"",
-            options: ["see / sea", "sea / see", "see / see", "sea / sea"],
-            answer: 0,
-            chapter: "Unit 3: Homophones",
-            explanation: "'See' (vision) and 'sea' (ocean) correctly complete the sentence."
-            },
-            {
-            q: "Which letter is silent in the word \"Climb\"?",
-            options: ["c", "l", "i", "b"],
-            answer: 3,
-            chapter: "Unit 3: Silent Letters",
-            explanation: "The letter 'b' at the end of 'climb' is silent."
-            },
-            {
-            q: "Which letter is silent in the word \"Knight\"?",
-            options: ["k", "n", "i", "t"],
-            answer: 0,
-            chapter: "Unit 3: Silent Letters",
-            explanation: "The initial 'k' in 'knight' is silent."
-            },
-            {
-            q: "Which letter is silent in the word \"Listen\"?",
-            options: ["l", "s", "t", "n"],
-            answer: 2,
-            chapter: "Unit 3: Silent Letters",
-            explanation: "The middle 't' in 'listen' is not pronounced."
-            },
-            {
-            q: "Which letter is silent in the word \"Write\"?",
-            options: ["w", "r", "i", "t"],
-            answer: 0,
-            chapter: "Unit 3: Silent Letters",
-            explanation: "The initial 'w' in 'write' is silent."
-            },
-            {
-            q: "Which letter is silent in the word \"Honest\"?",
-            options: ["h", "o", "n", "t"],
-            answer: 0,
-            chapter: "Unit 3: Silent Letters",
-            explanation: "The initial 'h' in 'honest' is silent."
-            },
-            {
-            q: "Which letter is silent in the word \"Walk\"?",
-            options: ["w", "a", "l", "k"],
-            answer: 2,
-            chapter: "Unit 3: Silent Letters",
-            explanation: "The middle 'l' in 'walk' is silent."
-            },
-            {
-            q: "Which letter is silent in the word \"Two\"?",
-            options: ["t", "w", "o", "None"],
-            answer: 1,
-            chapter: "Unit 3: Silent Letters",
-            explanation: "The letter 'w' in 'two' is silent."
-            },
-            {
-            q: "Choose the suffix that can be added to \"Happy\" to make an abstract noun:",
-            options: ["-ful", "-ness", "-less", "-ing"],
-            answer: 1,
-            chapter: "Unit 3: Suffixes",
-            explanation: "Adding '-ness' transforms the adjective 'happy' into the noun 'happiness'."
-            },
-            {
-            q: "Choose the prefix that means \"not\" in the word \"Unhappy\":",
-            options: ["-happy", "un-", "dis-", "im-"],
-            answer: 1,
-            chapter: "Unit 3: Prefixes",
-            explanation: "The prefix 'un-' reverses the meaning to form the antonym."
-            },
-            {
-            q: "What does the idiom \"A Red Letter Day\" mean?",
-            options: ["A day full of danger", "A very important or memorable day", "A rainy day", "A day spent writing letters"],
-            answer: 1,
-            chapter: "Unit 3: Idioms & Vocabulary",
-            explanation: "A 'red-letter day' denotes a notably joyful, significant, or memorable occasion."
-            },
-            {
-            q: "In formal letter writing to a Principal, what is the standard salutation?",
-            options: ["Hey Principal!", "Respected Principal / Dear Principal,", "Hello Buddy,", "To whom it may concern only"],
-            answer: 1,
-            chapter: "Unit 3: Formal Letter Writing",
-            explanation: "Formal letters to school administration require respectful salutations like 'Respected Principal' or 'Dear Principal'."
-            },
-            {
-            q: "What comes at the end of a formal letter before your signature?",
-            options: ["Yours sincerely / Yours obediently", "Best wishes forever", "Bye bye", "See you soon"],
-            answer: 0,
-            chapter: "Unit 3: Formal Letter Writing",
-            explanation: "Standard formal sign-offs include 'Yours sincerely' or 'Yours obediently'."
-            },
-            {
-            q: "In comprehension, a \"red letter day\" usually refers to an occasion marked by:",
-            options: ["Sadness and loss", "Joy, honor, or significant accomplishment", "Everyday routine activities", "A bad weather forecast"],
-            answer: 1,
-            chapter: "Unit 3: Comprehension",
-            explanation: "It signifies momentous occasions marked by celebration, success, or honor."
-            }
-            ];
-            
-            let shuffledQuiz = [];
-            let currentQuestionIndex = 0;
-            let userAnswers = {};
-            let candidateName = '';
-            let timerInterval = null;
-            let timeRemaining = 45 * 60; // 45 Minutes
-            
-            // Handle Registration form submission
-            document.getElementById('registration-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const nameInput = document.getElementById('candidate-name').value.trim();
-            
-            if(!nameInput) {
-            alert('Please enter the student name to proceed.');
-            return;
-            }
-            
-            candidateName = nameInput;
-            
-            // Randomize questions using Fisher-Yates shuffle algorithm
-            shuffledQuiz = [...masterQuestions].sort(() => Math.random() - 0.5);
-            
-            // Transition UI
-            document.getElementById('welcome-screen').style.display = 'none';
-            document.getElementById('quiz-screen').style.display = 'block';
-            document.getElementById('timer-box').style.display = 'flex';
-            
-            startTimer();
-            loadQuestion();
-            });
-            
-            // Real-time Countdown Timer
-            let timeSpentSeconds = 0;
-            function startTimer() {
-            timerInterval = setInterval(() => {
-            if(timeRemaining <= 0) {
-            clearInterval(timerInterval);
-            alert('Time is up! Your English assessment is now automatically submitting.');
-            submitQuiz();
-            return;
-            }
-            timeRemaining--;
-            timeSpentSeconds++;
-            let minutes = Math.floor(timeRemaining / 60);
-            let seconds = timeRemaining % 60;
-            document.getElementById('time-display').innerText = 
-            `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
-            }, 1000);
-            }
-            
-            // Load Question Function
-            function loadQuestion() {
-            const qObj = shuffledQuiz[currentQuestionIndex];
-            
-            // Progress Bar Update
-            let progressPercent = ((currentQuestionIndex + 1) / shuffledQuiz.length) * 100;
-            document.getElementById('progress-bar-fill').style.width = `${progressPercent}%`;
-            
-            // Tracker & Chapter tag
-            document.getElementById('question-tracker').innerText = `Question ${currentQuestionIndex + 1} of ${shuffledQuiz.length}`;
-            document.getElementById('question-chapter-tag').innerText = qObj.chapter;
-            document.getElementById('question-text').innerText = qObj.q;
-            
-            // Render Options
-            const optionsContainer = document.getElementById('options-container');
-            optionsContainer.innerHTML = '';
-            
-            qObj.options.forEach((optText, index) => {
-            const isSelected = userAnswers[currentQuestionIndex] === index;
-            const label = document.createElement('label');
-            label.className = `option-label ${isSelected ? 'selected' : ''}`;
-            label.innerHTML = `
-            <input type="radio" name="question-option" value="${index}" ${isSelected ? 'checked' : ''} onchange="selectOption(${index})">
-            <span>${String.fromCharCode(65 + index)}) ${optText}</span>
-            `;
-            optionsContainer.appendChild(label);
-            });
-            
-            // Button visibility controls
-            document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
-            if(currentQuestionIndex === shuffledQuiz.length - 1) {
-            document.getElementById('next-btn').style.display = 'none';
-            document.getElementById('submit-btn').style.display = 'block';
-            } else {
-            document.getElementById('next-btn').style.display = 'block';
-            document.getElementById('submit-btn').style.display = 'none';
-            }
-            }
-            
-            // Record user selection
-            function selectOption(optionIndex) {
-            userAnswers[currentQuestionIndex] = optionIndex;
-            const labels = document.querySelectorAll('.option-label');
-            labels.forEach((lbl, idx) => {
-            if(idx === optionIndex) {
-            lbl.classList.add('selected');
-            } else {
-            lbl.classList.remove('selected');
-            }
-            });
-            }
-            
-            function nextQuestion() {
-            if(currentQuestionIndex < shuffledQuiz.length - 1) {
-            currentQuestionIndex++;
-            loadQuestion();
-            }
-            }
-            
-            function prevQuestion() {
-            if(currentQuestionIndex > 0) {
-            currentQuestionIndex--;
-            loadQuestion();
-            }
-            }
-            
-            function confirmSubmission() {
-            let answeredCount = Object.keys(userAnswers).length;
-            let unassigned = shuffledQuiz.length - answeredCount;
-            let msg = unassigned > 0 ? 
-            `You have left ${unassigned} question(s) unanswered. Are you sure you want to submit?` : 
-            `Are you sure you want to finalize and submit this English assessment?`;
-            
-            if(confirm(msg)) {
-            submitQuiz();
-            }
-            }
-            
-            // Evaluation & Detailed Mistake Review Generation with Teacher Telemetry Feedback
-            function submitQuiz() {
-            clearInterval(timerInterval);
-            
-            let score = 0;
-            let mistakesList = [];
-            let minutesTaken = Math.floor(timeSpentSeconds / 60);
-            let secondsTaken = timeSpentSeconds % 60;
-            
-            shuffledQuiz.forEach((qObj, idx) => {
-            const userChoice = userAnswers[idx];
-            if(userChoice === qObj.answer) {
-            score++;
-            } else {
-            mistakesList.push({
-            qNumber: idx + 1,
-            question: qObj.q,
-            chapter: qObj.chapter,
-            userAnswer: userChoice !== undefined ? `${String.fromCharCode(65 + userChoice)}) ${qObj.options[userChoice]}` : "No Answer Provided",
-            correctAnswer: `${String.fromCharCode(65 + qObj.answer)}) ${qObj.options[qObj.answer]}`,
-            explanation: qObj.explanation
-            });
-            }
-            });
-            
-            let percentage = Math.round((score / shuffledQuiz.length) * 100);
-            let status = percentage >= 50 ? "Passed" : "Needs Revision";
-            let statusColor = percentage >= 50 ? "var(--success)" : "var(--danger)";
-            
-            // Update Results Header UI
-            document.getElementById('result-candidate-info').innerHTML = 
-            `<i class="fa-solid fa-user-graduate"></i> Candidate: <b>${escapeHtml(candidateName)}</b>`;
-            
-            // Live Mentor Telemetry Report Update
-            document.getElementById('live-telemetry-text').innerHTML = 
-            `Student <b>${escapeHtml(candidateName)}</b> completed the test in <b>${minutesTaken}m ${secondsTaken}s</b>. Total Marks Achieved: <b>${score} / 50 (${percentage}%)</b>. Status: <b>${status}</b>.`;
-            
-            document.getElementById('res-score').innerText = `${score} / ${shuffledQuiz.length}`;
-            document.getElementById('res-percentage').innerText = `${percentage}%`;
-            
-            let statusEl = document.getElementById('res-status');
-            statusEl.innerText = status;
-            statusEl.style.color = statusColor;
-            
-            // Render Detailed Mistakes / Review Breakdown
-            const reviewContainer = document.getElementById('mistakes-review-container');
-            reviewContainer.innerHTML = '';
-            
-            if(mistakesList.length === 0) {
-            reviewContainer.innerHTML = `
-            <div class="mistake-card all-correct">
-            <i class="fa-solid fa-award" style="font-size: 3rem; color: var(--success); margin-bottom: 1rem;"></i>
-            <h3 style="color: var(--text-heading); margin-bottom: 0.5rem;">Flawless Grammar & Vocabulary Mastery!</h3>
-            <p style="color: #475569;">Incredible job! You answered all 50 English questions correctly without a single mistake. Outstanding command of Units 1, 2, and 3!</p>
-            </div>
-            `;
-            } else {
-            mistakesList.forEach(item => {
-            const card = document.createElement('div');
-            card.className = 'mistake-card';
-            card.innerHTML = `
-            <div class="mistake-q-num">Question #${item.qNumber} &bull; ${item.chapter}</div>
-            <div class="mistake-q-text">${item.question.replace(/\n/g, '<br>')}</div>
-            <div class="mistake-details">
-            <div>Your Answer: <span class="wrong-ans">${item.userAnswer}</span></div>
-            <div>Correct Answer: <span class="correct-ans">${item.correctAnswer}</span></div>
-            </div>
-            <div class="explanation-box">
-            <b>Grammar & Context Correction:</b> ${item.explanation}
-            </div>
-            `;
-            reviewContainer.appendChild(card);
-            });
-            }
-            // Display Results Screen
-            document.getElementById('quiz-screen').style.display = 'none';
-            document.getElementById('timer-box').style.display = 'none';
-            document.getElementById('results-screen').style.display = 'block';
-            
-            // Scroll smoothly to top of results
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-            
-            function escapeHtml(text) {
-            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-            }
-            </script>
-            </body>
-            </html>
+        
